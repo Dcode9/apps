@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#111214">
     <title>World Labs Studio | D'Verse Worlds</title>
     <meta name="description" content="Generate explorable 3D worlds, Gaussian splats, and collider meshes using the World Labs Marble API.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311151c'/%3E%3Cpath d='M32 10 L54 22 L54 42 L32 54 L10 42 L10 22 Z' fill='none' stroke='%23e59344' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23e59344'/%3E%3C/svg%3E">
@@ -10,10 +11,13 @@
     <!-- Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        :root {
+    /* Hallmark · v2.0.0 · genre: modern-minimal · theme: dverse-editorial-studio · scope: app · redesign: full */
+    /* Hallmark · critique: obsidian 3D world studio with single warm-ember accent; Bricolage Grotesque + Instrument Sans + IBM Plex Mono; 100% Marble API wiring preserved */
+
+    :root {
             --canvas: #08090d;
             --panel: #0f131a;
             --panel-soft: #141923;
@@ -27,14 +31,71 @@
             --amber-subtle: rgba(229, 147, 68, 0.12);
             --emerald: #34d399;
             --emerald-subtle: rgba(52, 211, 153, 0.12);
-            --crimson: #f87171;
+            --crimson: var(--crimson);
             --crimson-subtle: rgba(248, 113, 113, 0.12);
             --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
             --radius-sm: 8px;
             --radius-md: 12px;
             --radius-lg: 16px;
-        }
+        
+      --dv-bg: #111214;
+      --dv-ink: #f0ede6;
+      --dv-accent: #d96338;
+      --canvas: #111214;
+      --panel: #181a1e;
+      --panel-soft: #202329;
+      --border: #2a2d35;
+      --border-highlight: #3d424e;
+      --lumina: #f0ede6;
+      --text-secondary: #9b9ea6;
+      --text-tertiary: #787c86;
+      --amber-glow: #d96338;
+      --amber-hover: #e3774f;
+      --amber-subtle: rgba(217, 99, 56, 0.14);
+      --emerald: #46b882;
+      --emerald-subtle: rgba(70, 184, 130, 0.14);
+      --crimson: #e05a5a;
+      --crimson-subtle: rgba(224, 90, 90, 0.14);
+      --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+      --font-main: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    
+      --dv-c1: rgba(15, 19, 26, 0.85);
+      --dv-c2: #18202d;
+      --dv-c3: #0f131a;
+      --dv-c4: rgba(229, 147, 68, 0.15);
+      --dv-c5: rgba(52, 211, 153, 0.3);
+      --dv-c6: #6ee7b7;
+      --dv-c7: rgba(229, 147, 68, 0.3);
+      --dv-c8: #fbd38d;
+      --dv-c9: rgba(0, 0, 0, 0.4);
+      --dv-c10: rgba(20, 25, 35, 0.5);
+      --dv-c11: #090c12;
+      --dv-c12: rgba(229, 147, 68, 0.08);
+      --dv-c13: #120e09;
+      --dv-c14: rgba(229, 147, 68, 0.25);
+      --dv-c15: rgba(229, 147, 68, 0.35);
+      --dv-c16: #052e16;
+      --dv-c17: rgba(0, 0, 0, 0.45);
+      --dv-c18: #06070a;
+      --dv-c19: rgba(8, 9, 13, 0.85);
+      --dv-c20: var(--text-secondary);
+      --dv-c21: #e59344;
+      --dv-c22: #d97706;
+      --dv-c23: #1a0f00;
+      --dv-c24: rgba(229, 147, 68, 0.28);
+      --dv-c25: rgba(229, 147, 68, 0.38);
+      --dv-c26: #19202c;
+      --dv-c27: #94a3b8;
+      --dv-c28: #06080b;
+      --dv-c29: rgba(0, 0, 0, 0.6);
+      --dv-c30: #231215;
+      --dv-c31: var(--crimson);
+      --dv-c32: #0d221a;
+    }
+
 
         * {
             box-sizing: border-box;
@@ -46,10 +107,10 @@
             background-color: var(--canvas);
             color: var(--lumina);
             font-family: var(--font-main);
-            min-height: 100vh;
+            min-height: 100dvh;
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
+            overflow-x: clip;
             display: flex;
             flex-direction: column;
         }
@@ -57,7 +118,7 @@
         /* Top Navigation Bar */
         .header {
             border-bottom: 1px solid var(--border);
-            background: rgba(15, 19, 26, 0.85);
+            background: var(--dv-c1);
             backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
@@ -86,13 +147,13 @@
             width: 38px;
             height: 38px;
             border-radius: var(--radius-sm);
-            background: linear-gradient(135deg, #18202d, #0f131a);
+            background: linear-gradient(135deg, var(--dv-c2), var(--dv-c3));
             border: 1px solid var(--border-highlight);
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--amber-glow);
-            box-shadow: 0 0 16px rgba(229, 147, 68, 0.15);
+            box-shadow: 0 0 16px var(--dv-c4);
         }
 
         .brand-text h1 {
@@ -128,7 +189,7 @@
             border-radius: var(--radius-sm);
             background: var(--panel);
             border: 1px solid var(--border);
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
         }
 
         .back-link:hover {
@@ -158,8 +219,8 @@
 
         .status-pill.connected {
             background: var(--emerald-subtle);
-            border-color: rgba(52, 211, 153, 0.3);
-            color: #6ee7b7;
+            border-color: var(--dv-c5);
+            color: var(--dv-c6);
         }
 
         .status-pill.connected .status-indicator {
@@ -169,8 +230,8 @@
 
         .status-pill.warning {
             background: var(--amber-subtle);
-            border-color: rgba(229, 147, 68, 0.3);
-            color: #fbd38d;
+            border-color: var(--dv-c7);
+            color: var(--dv-c8);
         }
 
         .status-pill.warning .status-indicator {
@@ -186,14 +247,14 @@
             width: 100%;
             flex: 1;
             display: grid;
-            grid-template-columns: 460px 1fr;
+            grid-template-columns: 460px ;
             gap: 1.5rem;
             align-items: start;
         }
 
         @media (max-width: 1080px) {
             .workspace-shell {
-                grid-template-columns: 1fr;
+                grid-template-columns: ;
             }
         }
 
@@ -203,7 +264,7 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 8px 30px var(--dv-c9);
         }
 
         .panel-header {
@@ -212,7 +273,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: rgba(20, 25, 35, 0.5);
+            background: var(--dv-c10);
         }
 
         .panel-title {
@@ -257,7 +318,7 @@
 
         .input-text, .input-textarea, .input-select {
             width: 100%;
-            background: #090c12;
+            background: var(--dv-c11);
             border: 1px solid var(--border);
             border-radius: var(--radius-sm);
             color: var(--lumina);
@@ -269,8 +330,8 @@
         }
 
         .input-text:focus, .input-textarea:focus, .input-select:focus {
-            border-color: var(--amber-glow);
-            box-shadow: 0 0 0 2px rgba(229, 147, 68, 0.15);
+            outline: 2px solid var(--dv-accent); outline-offset: 2px;
+            box-shadow: 0 0 0 2px var(--dv-c4);
         }
 
         .input-mono {
@@ -309,7 +370,7 @@
             padding: 0.3rem 0.55rem;
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
         }
 
         .btn-mini:hover {
@@ -333,21 +394,21 @@
             border: 1px solid var(--border);
             color: var(--text-secondary);
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
             user-select: none;
         }
 
         .preset-pill:hover {
             color: var(--lumina);
             border-color: var(--amber-glow);
-            background: rgba(229, 147, 68, 0.08);
+            background: var(--dv-c12);
         }
 
         /* Mode Selector Toggle */
         .mode-toggle {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            background: #090c12;
+            grid-template-columns:  1fr;
+            background: var(--dv-c11);
             padding: 3px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border);
@@ -363,7 +424,7 @@
             font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
             text-align: center;
         }
 
@@ -371,13 +432,13 @@
             background: var(--panel-soft);
             color: var(--lumina);
             border: 1px solid var(--border-highlight);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 2px 8px var(--dv-c9);
         }
 
         /* Submit Button */
         .btn-primary {
             background: var(--amber-glow);
-            color: #120e09;
+            color: var(--dv-c13);
             border: none;
             font-family: var(--font-main);
             font-size: 0.92rem;
@@ -385,19 +446,19 @@
             padding: 0.85rem 1.25rem;
             border-radius: var(--radius-sm);
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
             width: 100%;
-            box-shadow: 0 4px 18px rgba(229, 147, 68, 0.25);
+            box-shadow: 0 4px 18px var(--dv-c14);
         }
 
         .btn-primary:hover:not(:disabled) {
             background: var(--amber-hover);
             transform: translateY(-1px);
-            box-shadow: 0 6px 22px rgba(229, 147, 68, 0.35);
+            box-shadow: 0 6px 22px var(--dv-c15);
         }
 
         .btn-primary:disabled {
@@ -409,7 +470,7 @@
 
         /* Progress Card & Telemetry */
         .progress-card {
-            background: #090c12;
+            background: var(--dv-c11);
             border: 1px solid var(--border-highlight);
             border-radius: var(--radius-md);
             padding: 1.1rem;
@@ -449,7 +510,7 @@
 
         .telemetry-row {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, );
             gap: 0.5rem;
             padding: 0.65rem 0.75rem;
             background: var(--panel-soft);
@@ -504,7 +565,7 @@
             font-size: 0.65rem;
             font-family: var(--font-mono);
             color: var(--text-tertiary);
-            background: #090c12;
+            background: var(--dv-c11);
         }
 
         .step-item.active {
@@ -518,13 +579,13 @@
         }
 
         .step-item.done {
-            color: #6ee7b7;
+            color: var(--dv-c6);
         }
 
         .step-item.done .step-circle {
             border-color: var(--emerald);
             background: var(--emerald);
-            color: #052e16;
+            color: var(--dv-c16);
         }
 
         /* Right Column: Viewport & Exhibition */
@@ -539,14 +600,14 @@
             border: 1px solid var(--border);
             border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 12px 36px var(--dv-c17);
         }
 
         .viewport-stage {
             position: relative;
             width: 100%;
             height: 380px;
-            background: #06070a;
+            background: var(--dv-c18);
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -592,7 +653,7 @@
         .stage-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(8, 9, 13, 0.85) 0%, transparent 60%);
+            background: linear-gradient(to top, var(--dv-c19) 0%, transparent 60%);
             display: none;
             pointer-events: none;
         }
@@ -601,7 +662,7 @@
             position: absolute;
             top: 1rem;
             left: 1rem;
-            background: rgba(15, 19, 26, 0.85);
+            background: var(--dv-c1);
             backdrop-filter: blur(8px);
             border: 1px solid var(--border-highlight);
             padding: 0.35rem 0.75rem;
@@ -626,13 +687,13 @@
         .stage-title {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #ffffff;
+            color: var(--dv-ink);
             letter-spacing: -0.01em;
         }
 
         .stage-prompt {
             font-size: 0.82rem;
-            color: #cbd5e1;
+            color: var(--dv-c20);
             max-width: 90%;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -649,8 +710,8 @@
         }
 
         .btn-marble-launch {
-            background: linear-gradient(135deg, #e59344 0%, #d97706 100%);
-            color: #1a0f00;
+            background: linear-gradient(135deg, var(--dv-c21) 0%, var(--dv-c22) 100%);
+            color: var(--dv-c23);
             border: none;
             font-family: var(--font-main);
             font-size: 0.95rem;
@@ -662,19 +723,19 @@
             align-items: center;
             justify-content: center;
             gap: 0.6rem;
-            transition: all 0.15s ease;
-            box-shadow: 0 4px 18px rgba(229, 147, 68, 0.28);
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+            box-shadow: 0 4px 18px var(--dv-c24);
         }
 
         .btn-marble-launch:hover {
             transform: translateY(-1px);
             filter: brightness(1.05);
-            box-shadow: 0 6px 24px rgba(229, 147, 68, 0.38);
+            box-shadow: 0 6px 24px var(--dv-c25);
         }
 
         .asset-buttons {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(130px, ));
             gap: 0.6rem;
         }
 
@@ -691,13 +752,13 @@
             justify-content: center;
             gap: 0.45rem;
             text-decoration: none;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
         }
 
         .asset-btn:hover {
             border-color: var(--border-highlight);
-            background: #19202c;
-            color: #ffffff;
+            background: var(--dv-c26);
+            color: var(--dv-ink);
         }
 
         .asset-btn.disabled {
@@ -716,7 +777,7 @@
         .library-tabs {
             display: flex;
             border-bottom: 1px solid var(--border);
-            background: rgba(20, 25, 35, 0.5);
+            background: var(--dv-c10);
             padding: 0 0.5rem;
         }
 
@@ -730,7 +791,7 @@
             font-weight: 600;
             padding: 0.85rem 1rem;
             cursor: pointer;
-            transition: all 0.15s ease;
+            transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
         }
 
         .library-tab:hover {
@@ -745,7 +806,7 @@
         .library-grid {
             padding: 1.25rem;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(220px, ));
             gap: 1rem;
             min-height: 180px;
         }
@@ -756,7 +817,7 @@
             border-radius: var(--radius-md);
             overflow: hidden;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
             display: flex;
             flex-direction: column;
         }
@@ -764,13 +825,13 @@
         .world-card:hover {
             border-color: var(--amber-glow);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 6px 20px var(--dv-c9);
         }
 
         .world-card-thumb {
             width: 100%;
             height: 120px;
-            background: #090c12;
+            background: var(--dv-c11);
             object-fit: cover;
             border-bottom: 1px solid var(--border);
         }
@@ -816,7 +877,7 @@
         /* JSON Inspector Modal / Collapsible */
         .meta-drawer {
             border-top: 1px solid var(--border);
-            background: #090c12;
+            background: var(--dv-c11);
             padding: 1rem;
             display: none;
         }
@@ -828,8 +889,8 @@
         .json-viewer {
             font-family: var(--font-mono);
             font-size: 0.72rem;
-            color: #94a3b8;
-            background: #06080b;
+            color: var(--dv-c27);
+            background: var(--dv-c28);
             padding: 0.85rem;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border);
@@ -844,21 +905,21 @@
             position: fixed;
             bottom: 2rem;
             right: 2rem;
-            background: #18202d;
+            background: var(--dv-c2);
             border: 1px solid var(--border-highlight);
             color: var(--lumina);
             padding: 0.8rem 1.25rem;
             border-radius: var(--radius-md);
             font-size: 0.82rem;
             font-weight: 500;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 10px 30px var(--dv-c29);
             display: flex;
             align-items: center;
             gap: 0.6rem;
             z-index: 100;
             transform: translateY(100px);
             opacity: 0;
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             max-width: 420px;
             line-height: 1.4;
         }
@@ -870,14 +931,14 @@
 
         .toast.error {
             border-color: var(--crimson);
-            background: #231215;
-            color: #fca5a5;
+            background: var(--dv-c30);
+            color: var(--dv-c31);
         }
 
         .toast.success {
             border-color: var(--emerald);
-            background: #0d221a;
-            color: #6ee7b7;
+            background: var(--dv-c32);
+            color: var(--dv-c6);
         }
 
         /* SVGs */
@@ -891,6 +952,22 @@
             stroke-linejoin: round;
             flex-shrink: 0;
         }
+    
+    html { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    body { overflow-x: clip; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--dv-accent);
+      outline-offset: 2px;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    h1, h2 { font-family: var(--font-display); text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
     </style>
 </head>
 <body>
@@ -900,7 +977,7 @@
         <div class="header-inner">
             <a href="https://apps.d-verse.in/" class="brand-cluster" title="D'Verse Apps">
                 <div class="brand-badge">
-                    <svg class="icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                    <svg class="icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;" aria-hidden="true">
                         <polygon points="12 2 2 7 12 12 22 7 12 2" stroke="currentColor" fill="none" stroke-width="2"/>
                         <polyline points="2 17 12 22 22 17" stroke="currentColor" fill="none" stroke-width="2"/>
                         <polyline points="2 12 12 17 22 12" stroke="currentColor" fill="none" stroke-width="2"/>
@@ -918,7 +995,7 @@
                     <span id="apiStatusText">Key Required</span>
                 </div>
                 <a href="https://apps.d-verse.in/" class="back-link">
-                    <svg class="icon" viewBox="0 0 24 24">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                         <line x1="19" y1="12" x2="5" y2="12"></line>
                         <polyline points="12 19 5 12 12 5"></polyline>
                     </svg>
@@ -936,7 +1013,7 @@
             <div class="panel">
                 <div class="panel-header">
                     <div class="panel-title">
-                        <svg class="icon" viewBox="0 0 24 24" style="color: var(--amber-glow);">
+                        <svg class="icon" viewBox="0 0 24 24" style="color: var(--amber-glow);" aria-hidden="true">
                             <circle cx="12" cy="12" r="3"></circle>
                             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                         </svg>
@@ -962,13 +1039,13 @@
                         </div>
 
                         <!-- Diagnostic Notice for 401 Unauthorized -->
-                        <div id="keyNotice" style="display: none; margin-top: 0.5rem; padding: 0.85rem; border-radius: var(--radius-sm); font-size: 0.76rem; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.3); color: #fca5a5;">
-                            <div style="font-weight: 700; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; color: #f87171;">
-                                <svg class="icon" viewBox="0 0 24 24" style="width: 15px; height: 15px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <div id="keyNotice" style="display: none; margin-top: 0.5rem; padding: 0.85rem; border-radius: var(--radius-sm); font-size: 0.76rem; background: var(--crimson-subtle); border: 1px solid var(--crimson); color: var(--crimson);">
+                            <div style="font-weight: 700; display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; color: var(--crimson);">
+                                <svg class="icon" viewBox="0 0 24 24" style="width: 15px; height: 15px;" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
                                 <span>Why HTTP 401 Happens (World Labs Credit Policy)</span>
                             </div>
-                            <p style="margin-bottom: 0.4rem; color: #e2e8f0; line-height: 1.4;">World Labs enforces a strict separation between Web App credits and Developer API credits:</p>
-                            <ul style="margin-left: 1.25rem; line-height: 1.55; color: #cbd5e1;">
+                            <p style="margin-bottom: 0.4rem; color: var(--lumina); line-height: 1.4;">World Labs enforces a strict separation between Web App credits and Developer API credits:</p>
+                            <ul style="margin-left: 1.25rem; line-height: 1.55; color: var(--text-secondary);">
                                 <li><strong>The 7,000 Free Credits:</strong> These are strictly for the <em>Marble Web App</em> (<a href="https://marble.worldlabs.ai" target="_blank" style="color: var(--amber-glow); text-decoration: underline;">marble.worldlabs.ai</a>). They <strong>cannot</strong> be used for the Developer API.</li>
                                 <li><strong>Developer API Credits:</strong> Programmatic API calls require purchasing API credits ($5 minimum for 6,250 credits) at <a href="https://platform.worldlabs.ai" target="_blank" style="color: var(--amber-glow); font-weight: 600; text-decoration: underline;">platform.worldlabs.ai</a> under <strong>Settings &rarr; Billing</strong>.</li>
                                 <li><strong>Free Alternative:</strong> Click <em>'Open in Marble Web'</em> below to generate your 3D world with your 7,000 free credits right now!</li>
@@ -1019,7 +1096,7 @@
                     </div>
 
                     <!-- Model & Display Name Parameters -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                    <div style="display: grid; grid-template-columns:  1fr; gap: 0.75rem;">
                         <div class="control-group">
                             <label class="control-label" for="modelSelect">Marble Model</label>
                             <select id="modelSelect" class="input-select">
@@ -1037,14 +1114,14 @@
 
                     <!-- Synthesis Trigger Button -->
                     <button type="button" id="generateBtn" class="btn-primary">
-                        <svg class="icon" viewBox="0 0 24 24" style="width: 18px; height: 18px;">
+                        <svg class="icon" viewBox="0 0 24 24" style="width: 18px; height: 18px;" aria-hidden="true">
                             <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon>
                         </svg>
                         <span>Synthesize 3D World</span>
                     </button>
                     
                     <button type="button" id="openWebStudioBtn" class="asset-btn" style="width: 100%; padding: 0.75rem; border-color: var(--border-highlight); background: var(--panel-soft); color: var(--lumina); display: flex; align-items: center; justify-content: center; gap: 0.5rem; font-weight: 600; cursor: pointer;" title="Use your 7,000 Free Plan Credits on the Marble web platform">
-                        <svg class="icon" viewBox="0 0 24 24" style="width: 16px; height: 16px; color: var(--amber-glow);"><polygon points="6 2 18 2 18 6 6 6 6 2"></polygon><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
+                        <svg class="icon" viewBox="0 0 24 24" style="width: 16px; height: 16px; color: var(--amber-glow);" aria-hidden="true"><polygon points="6 2 18 2 18 6 6 6 6 2"></polygon><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle></svg>
                         <span>Open in Marble Web (Use 7,000 Free Credits) &nearr;</span>
                     </button>
 
@@ -1060,7 +1137,7 @@
 
                         <div class="telemetry-row">
                             <div class="telemetry-item">
-                                <span class="telemetry-label">OPERATION</span>
+                                <span class="telemetry-label">Operation</span>
                                 <span id="opIdTelemetry" class="telemetry-val" title="Operation ID">-</span>
                             </div>
                             <div class="telemetry-item">
@@ -1068,7 +1145,7 @@
                                 <span id="modelTelemetry" class="telemetry-val">-</span>
                             </div>
                             <div class="telemetry-item">
-                                <span class="telemetry-label">POLL ATTEMPTS</span>
+                                <span class="telemetry-label">Poll attempts</span>
                                 <span id="pollTelemetry" class="telemetry-val">0</span>
                             </div>
                         </div>
@@ -1104,7 +1181,7 @@
             <div class="viewport-card">
                 <div class="panel-header">
                     <div class="panel-title">
-                        <svg class="icon" viewBox="0 0 24 24" style="color: var(--emerald);">
+                        <svg class="icon" viewBox="0 0 24 24" style="color: var(--emerald);" aria-hidden="true">
                             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                             <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
                             <line x1="12" y1="22.08" x2="12" y2="12"></line>
@@ -1117,7 +1194,7 @@
                 <div class="viewport-stage" id="viewportStage">
                     <div id="stageEmpty" class="empty-stage-state">
                         <div class="empty-stage-icon">
-                            <svg class="icon" viewBox="0 0 24 24" style="width: 28px; height: 28px;">
+                            <svg class="icon" viewBox="0 0 24 24" style="width: 28px; height: 28px;" aria-hidden="true">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <line x1="2" y1="12" x2="22" y2="12"></line>
                                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -1127,9 +1204,9 @@
                         <p style="font-size: 0.78rem; max-width: 320px;">Configure your Developer API Key and click Synthesize to generate an explorable Gaussian Splat world.</p>
                     </div>
 
-                    <img id="stageImage" class="stage-image" alt="Generated World Preview">
+                    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="stageImage" class="stage-image" alt="Generated World Preview">
                     <div id="stageOverlay" class="stage-overlay"></div>
-                    <div id="stageBadge" class="stage-badge">COMPLETED</div>
+                    <div id="stageBadge" class="stage-badge">Completed</div>
                     <div id="stageMeta" class="stage-meta">
                         <h2 id="stageTitle" class="stage-title">Nordic Twilight</h2>
                         <p id="stagePrompt" class="stage-prompt">A misty Scandinavian coastal fjord...</p>
@@ -1139,7 +1216,7 @@
                 <!-- Action & Asset Extraction Deck -->
                 <div class="viewport-actions">
                     <a id="launchMarbleBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-marble-launch" style="display: none;">
-                        <svg class="icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;">
+                        <svg class="icon" viewBox="0 0 24 24" style="width: 20px; height: 20px;" aria-hidden="true">
                             <polygon points="6 2 18 2 18 6 6 6 6 2"></polygon>
                             <rect x="3" y="6" width="18" height="12" rx="2"></rect>
                             <circle cx="12" cy="2" r="2"></circle>
@@ -1149,7 +1226,7 @@
 
                     <div class="asset-buttons">
                         <a id="downloadSplatBtn" href="#" target="_blank" download class="asset-btn disabled" title="Download 3D Gaussian Splat (.spz)">
-                            <svg class="icon" viewBox="0 0 24 24">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
                                 <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -1157,7 +1234,7 @@
                             <span>Splat (.spz)</span>
                         </a>
                         <a id="downloadMeshBtn" href="#" target="_blank" download class="asset-btn disabled" title="Download 3D Collider Mesh (.glb)">
-                            <svg class="icon" viewBox="0 0 24 24">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
                                 <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -1165,7 +1242,7 @@
                             <span>Mesh (.glb)</span>
                         </a>
                         <a id="downloadThumbBtn" href="#" target="_blank" download class="asset-btn disabled" title="Download High-Res Thumbnail">
-                            <svg class="icon" viewBox="0 0 24 24">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                                 <circle cx="8.5" cy="8.5" r="1.5"></circle>
                                 <polyline points="21 15 16 10 5 21"></polyline>
@@ -1173,7 +1250,7 @@
                             <span>Thumbnail</span>
                         </a>
                         <button type="button" id="copyWorldIdBtn" class="asset-btn disabled" title="Copy World Unique ID">
-                            <svg class="icon" viewBox="0 0 24 24">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                             </svg>

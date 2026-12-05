@@ -1,27 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#050508">
-    <meta name="description" content="D'Verse - Small Apps Launchpad and Ecosystem">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111214">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <meta name="description" content="D’Verse Apps — focused browser utilities, creative studios, and study tools crafted by Dhairya Shah.">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>D'Verse</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23d4ef78'/%3E%3Ctext x='15' y='47' font-family='Arial' font-size='44' font-weight='bold' fill='%23272b22'%3Ed%3C/text%3E%3C/svg%3E">
+    <title>D’Verse Apps</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8441e'/%3E%3Ctext x='18' y='46' font-family='sans-serif' font-size='40' font-weight='700' fill='%23faf8f3'%3Ed%3C/text%3E%3C/svg%3E">
 
-    <!-- Fonts: Plus Jakarta Sans (D'UI / D'Verse signature typography) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Initial zero-flicker view routing detection -->
     <script>
         (function() {
             const params = new URLSearchParams(window.location.search);
             const host = window.location.hostname.toLowerCase();
-            let view = 'coming-soon'; // Default for apex d-verse.in
+            let view = 'coming-soon';
 
             if (params.get('view') === 'apps' || host.startsWith('apps.') || host.includes('apps') || host === 'localhost' || host === '127.0.0.1') {
                 view = 'apps';
@@ -34,793 +35,737 @@
     </script>
 
     <style>
+        /* Hallmark · v2.0.0 · genre: modern-minimal · theme: dverse-editorial-studio · scope: page · redesign: full */
+        /* Hallmark · critique: warm archival paper launchpad + obsidian apex; single signal-rust accent; Bricolage Grotesque + Instrument Sans + IBM Plex Mono; asymmetric 12-col directory */
+
         :root {
-            --paper: #f6f4eb;
-            --ink: #272b22;
-            --lime: #d4ef78;
-            --muted: #64685b;
-            --line: #dedfd3;
-            --dark-bg: #030305;
-            --accent-cyan: #22d3ee;
-            --accent-amber: #f59e0b;
+            --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+            --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+            --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+            --paper: #f4f1ea;
+            --surface: #faf8f3;
+            --surface-recessed: #ebe7dc;
+            --ink: #1c1e19;
+            --muted: #575a4f;
+            --line: #d6d2c4;
+            --line-strong: #b5b0a0;
+
+            --accent: #b8441e;
+            --accent-hover: #9c3716;
+            --accent-ink: #faf8f3;
+            --accent-tint: rgba(184, 68, 30, 0.10);
+
+            --dark-bg: #111214;
+            --dark-surface: #181a1e;
+            --dark-ink: #f0ede6;
+            --dark-muted: #9b9ea6;
+            --dark-line: #2a2d35;
+            --dark-accent: #d96338;
+            --dark-sheen: rgba(240, 237, 230, 0.08);
+            --dark-rim: rgba(217, 99, 56, 0.22);
+
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 999px;
+
+            --ease-out: cubic-bezier(0.2, 0, 0, 1);
+            --dur-fast: 150ms;
+            --dur-med: 220ms;
+            --shadow-card: 0 1px 2px rgba(28, 30, 25, 0.05);
+            --shadow-lift: 0 8px 20px rgba(28, 30, 25, 0.08);
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
         }
 
         html {
+            overflow-x: clip;
             scroll-behavior: smooth;
-            scroll-padding-top: 30px;
+            scroll-padding-top: 84px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
             margin: 0;
             padding: 0;
             background-color: var(--dark-bg);
-            color: #fff;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            min-height: 100vh;
+            color: var(--dark-ink);
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            line-height: 1.55;
+            overflow-x: clip;
+            min-height: 100dvh;
         }
 
         /* View visibility switching */
         [data-view="coming-soon"] #coming-soon-view { display: flex !important; }
         [data-view="coming-soon"] #apps-view { display: none !important; }
-        [data-view="apps"] body { background-color: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+        [data-view="apps"] body {
+            background-color: var(--paper);
+            color: var(--ink);
+        }
         [data-view="apps"] #coming-soon-view { display: none !important; }
         [data-view="apps"] #apps-view { display: block !important; }
 
+        button, input { font: inherit; }
+        a { color: inherit; }
+        button, a, input { -webkit-tap-highlight-color: transparent; }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
         /* ========================================================================= */
-        /* 1. D'UI / D'VERSE COMING SOON VIEW STYLES                                */
+        /* 1. APEX DOMAIN (d-verse.in): COMING SOON STUDIO VIEW                      */
         /* ========================================================================= */
         #coming-soon-view {
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            min-height: 100vh;
-            width: 100vw;
-            position: relative;
-            background: #030305 radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34, 211, 238, 0.08), transparent);
-            padding: 0 1.5rem 0.75rem 1.5rem;
-            user-select: none;
-            overflow: hidden;
-        }
-
-        /* Center WWDC / D'UI Optical Text Effect */
-        .wwdc-stage {
-            position: relative;
-            z-index: 10;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            margin: auto;
+            min-height: 100dvh;
             width: 100%;
-            max-width: 1200px;
-            padding: 0;
-            --light-pos: 82%;
-        }
-
-        .wwdc-text-container {
             position: relative;
-            display: inline-block;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-weight: 900;
-            letter-spacing: -0.045em;
-            font-size: clamp(3.8rem, 13vw, 12rem);
-            line-height: 0.95;
-            white-space: nowrap;
-            text-align: center;
+            background-color: var(--dark-bg);
+            color: var(--dark-ink);
+            padding: 2rem 1.5rem 1.5rem;
         }
 
-        /* Chromatic Aberration Bloom Elements */
-        .bloom-amber {
-            position: absolute;
-            pointer-events: none;
-            border-radius: 50%;
-            left: calc(var(--light-pos) + 1.5%);
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: clamp(280px, 38vw, 680px);
-            height: clamp(200px, 28vw, 480px);
-            background: radial-gradient(ellipse at center, rgba(255, 180, 60, 0.38) 0%, rgba(255, 145, 30, 0.22) 35%, transparent 70%);
-            filter: blur(38px);
-            opacity: 0.92;
-            z-index: 0;
-            transition: left 0.1s ease-out;
-        }
-
-        .bloom-white {
-            position: absolute;
-            pointer-events: none;
-            border-radius: 50%;
-            left: var(--light-pos);
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: clamp(200px, 26vw, 480px);
-            height: clamp(140px, 20vw, 360px);
-            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.65) 0%, rgba(255, 250, 240, 0.42) 30%, transparent 70%);
-            filter: blur(26px);
-            opacity: 0.96;
-            z-index: 0;
-            transition: left 0.1s ease-out;
-        }
-
-        .bloom-cyan {
-            position: absolute;
-            pointer-events: none;
-            border-radius: 50%;
-            left: calc(var(--light-pos) - 1.5%);
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: clamp(240px, 30vw, 540px);
-            height: clamp(160px, 22vw, 400px);
-            background: radial-gradient(ellipse at center, rgba(100, 190, 255, 0.22) 0%, rgba(80, 160, 255, 0.14) 35%, transparent 65%);
-            filter: blur(34px);
-            opacity: 0.88;
-            z-index: 0;
-            transition: left 0.1s ease-out;
-        }
-
-        .bloom-ambient {
-            position: absolute;
-            pointer-events: none;
-            border-radius: 50%;
-            left: 12%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: clamp(220px, 28vw, 460px);
-            height: clamp(150px, 18vw, 320px);
-            background: radial-gradient(ellipse at center, rgba(200, 210, 235, 0.12) 0%, rgba(150, 165, 195, 0.06) 40%, transparent 75%);
-            filter: blur(40px);
-            opacity: 0.8;
-            z-index: 0;
-        }
-
-        /* Typography Layers Stack */
-        .layer-base {
-            position: relative;
-            display: block;
-            background: linear-gradient(178deg, #2a2a30 0%, #18181c 30%, #0c0c0f 65%, #050506 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 18px 35px rgba(0, 0, 0, 0.95));
-            z-index: 10;
-        }
-
-        .layer-stroke {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            -webkit-text-stroke: 1.2px rgba(160, 165, 185, 0.45);
-            color: transparent;
-            mix-blend-mode: screen;
-            opacity: 0.9;
-            z-index: 11;
-        }
-
-        .layer-top-catch {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            background: linear-gradient(180deg, rgba(180, 185, 200, 0.22) 0%, rgba(120, 125, 140, 0.08) 30%, transparent 55%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            mix-blend-mode: screen;
-            opacity: 0.88;
-            z-index: 12;
-        }
-
-        .layer-metal-light {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            background: linear-gradient(to right, 
-                transparent 0%, 
-                #121316 calc(var(--light-pos) - 55%), 
-                #484b56 calc(var(--light-pos) - 26%), 
-                #d4d7e2 calc(var(--light-pos) - 10%), 
-                #ffffff var(--light-pos), 
-                #ffffff 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            mix-blend-mode: screen;
-            opacity: 0.96;
-            z-index: 13;
-        }
-
-        .layer-opposite-rim {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            background: linear-gradient(to right, rgba(200, 210, 230, 0.25) 0%, rgba(160, 170, 195, 0.12) 20%, transparent 50%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            mix-blend-mode: screen;
-            filter: drop-shadow(0 0 6px rgba(160, 180, 220, 0.25));
-            opacity: 0.82;
-            z-index: 14;
-        }
-
-        .layer-amber-fringe {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            transform: translateX(3px) translateY(0.5px);
-            background: linear-gradient(to right, 
-                transparent 0%, 
-                transparent calc(var(--light-pos) - 26%), 
-                rgba(255, 180, 70, 0.25) calc(var(--light-pos) - 10%), 
-                rgba(255, 190, 80, 0.92) var(--light-pos), 
-                rgba(255, 160, 50, 0.95) 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            mix-blend-mode: screen;
-            filter: blur(2px) drop-shadow(4.5px 0 9px rgba(255, 165, 55, 0.9));
-            opacity: 0.94;
-            z-index: 15;
-        }
-
-        .layer-cyan-fringe {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            transform: translateX(-2px) translateY(-0.5px);
-            background: linear-gradient(to right, 
-                transparent 0%, 
-                transparent calc(var(--light-pos) - 26%), 
-                rgba(140, 220, 255, 0.75) calc(var(--light-pos) - 10%), 
-                rgba(190, 235, 255, 0.3) var(--light-pos), 
-                transparent 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            mix-blend-mode: screen;
-            filter: blur(1.6px) drop-shadow(-3px 0 7px rgba(100, 190, 255, 0.85));
-            opacity: 0.85;
-            z-index: 16;
-        }
-
-        .layer-core-bloom {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            background: linear-gradient(to right, 
-                transparent 0%, 
-                transparent calc(var(--light-pos) - 26%), 
-                rgba(255, 255, 255, 0.45) calc(var(--light-pos) - 10%), 
-                #ffffff var(--light-pos), 
-                #ffffff 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            mix-blend-mode: screen;
-            filter: drop-shadow(0 0 4px #ffffff) drop-shadow(0 0 16px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 36px rgba(240, 245, 255, 0.65));
-            opacity: 1.0;
-            z-index: 17;
-        }
-
-        .layer-apex-filament {
-            position: absolute;
-            inset: 0;
-            display: block;
-            pointer-events: none;
-            -webkit-text-stroke: 0.8px transparent;
-            background: linear-gradient(to right, 
-                transparent 0%, 
-                transparent calc(var(--light-pos) - 10%), 
-                rgba(255, 255, 255, 0.7) calc(var(--light-pos) - 2%), 
-                #ffffff var(--light-pos), 
-                #ffffff 100%
-            );
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            mix-blend-mode: screen;
-            filter: drop-shadow(0 0 2px #ffffff);
-            z-index: 18;
-        }
-
-        /* Subtitle and Interactive Portal Trigger */
-        .cs-caption {
-            margin-top: 1.5rem;
-            text-align: center;
-            font-size: clamp(0.95rem, 2vw, 1.3rem);
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.6);
-            letter-spacing: -0.01em;
-            max-width: 500px;
-        }
-
-        .cs-actions {
-            margin-top: 2.2rem;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .cs-pill-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 28px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #ffffff;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4), inset 0 0 12px rgba(255, 255, 255, 0.05);
-            transition: all 0.25s ease;
-            cursor: pointer;
-        }
-
-        .cs-pill-btn:hover {
-            background: rgba(255, 255, 255, 0.16);
-            border-color: rgba(34, 211, 238, 0.5);
-            box-shadow: 0 0 30px rgba(34, 211, 238, 0.3), inset 0 0 16px rgba(255, 255, 255, 0.12);
-            transform: translateY(-2px);
-        }
-
-        .cs-pill-btn:active {
-            transform: translateY(1px);
-        }
-
-        .cs-pill-btn svg {
-            transition: transform 0.2s ease;
-        }
-
-        .cs-pill-btn:hover svg {
-            transform: translateX(4px);
-        }
-
-        /* Minimal Bottom Footer */
-        .cs-footer {
-            position: relative;
-            z-index: 20;
+        .cs-header {
             width: 100%;
             max-width: 1200px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.35);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 0.75rem 0 0.25rem 0;
-            margin-top: auto;
+            gap: 1rem;
         }
 
-        .cs-footer a {
-            color: rgba(255, 255, 255, 0.6);
+        .cs-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
             text-decoration: none;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.125rem;
+            letter-spacing: -0.02em;
+            min-height: 44px;
         }
 
-        .cs-footer a:hover {
-            color: #ffffff;
-            text-decoration: underline;
+        .cs-brand-mark {
+            display: grid;
+            place-items: center;
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            background-color: var(--dark-accent);
+            color: var(--dark-bg);
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        .cs-stage {
+            margin: auto;
+            width: 100%;
+            max-width: 1200px;
+            padding: 3rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+            --light-pos: 72%;
+        }
+
+        .cs-display {
+            position: relative;
+            margin: 0;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(3rem, 11vw, 8.25rem);
+            line-height: 0.96;
+            letter-spacing: -0.04em;
+            overflow-wrap: break-word;
+            min-width: 0;
+            color: var(--dark-ink);
+        }
+
+        .cs-display-sheen {
+            color: var(--dark-ink);
+        }
+
+        .cs-lead {
+            margin: 0;
+            max-width: 52ch;
+            font-size: 1.0625rem;
+            color: var(--dark-muted);
+            text-wrap: pretty;
+        }
+
+        .cs-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.875rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .cs-btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.625rem;
+            min-height: 46px;
+            padding: 0 1.375rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--dark-accent);
+            color: var(--dark-bg);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            text-decoration: none;
+            transition: transform var(--dur-fast) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
+        }
+
+        .cs-btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .cs-footer {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            border-top: 1px solid var(--dark-line);
+            padding-top: 1.25rem;
+            font-size: 0.875rem;
+            color: var(--dark-muted);
+        }
+
+        .cs-footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .cs-footer-links a {
+            text-decoration: none;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            transition: opacity var(--dur-fast) var(--ease-out);
         }
 
         /* ========================================================================= */
-        /* 2. D'VERSE SMALL APPS LAUNCHPAD VIEW STYLES                              */
+        /* 2. SUBDOMAIN (apps.d-verse.in): D'VERSE APPS LAUNCHPAD                    */
         /* ========================================================================= */
         #apps-view {
             display: none;
-            background: var(--paper);
+            background-color: var(--paper);
             color: var(--ink);
-            min-height: 100vh;
+            min-height: 100dvh;
         }
 
-        button, input { font: inherit; }
-        a { color: inherit; }
-        button, a, input { -webkit-tap-highlight-color: transparent; }
-        a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #658323; outline-offset: 5px; }
+        .skip {
+            position: absolute;
+            top: -120px;
+            left: 1rem;
+            z-index: 60;
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            padding: 0.75rem 1.125rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+        }
 
-        .skip { position: absolute; top: -80px; left: 20px; z-index: 5; background: var(--lime); padding: 14px; }
-        .skip:focus { top: 10px; }
+        .skip:focus {
+            top: 1rem;
+        }
 
-        .shell { max-width: 1240px; margin: auto; padding: 0 48px; }
+        .shell {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
 
         header.apps-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 32px 0;
+            gap: 1.5rem;
+            padding: 1.25rem 0;
             border-bottom: 1px solid var(--line);
         }
 
         .brand {
             text-decoration: none;
-            font-size: 26px;
+            font-family: var(--font-display);
+            font-size: 1.375rem;
             font-weight: 800;
-            letter-spacing: -1.3px;
-            display: flex;
-            gap: 11px;
+            letter-spacing: -0.03em;
+            display: inline-flex;
             align-items: center;
+            gap: 0.65rem;
+            min-height: 44px;
         }
 
         .brand-icon {
             display: grid;
             place-items: center;
-            width: 36px;
-            height: 36px;
-            border: 2px solid var(--ink);
-            border-radius: 12px;
-            background: var(--lime);
-            box-shadow: 0 3px 0 var(--ink);
-            font-size: 26px;
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .brand-sub {
+            font-family: var(--font-sans);
+            font-weight: 500;
+            font-size: 0.9375rem;
+            color: var(--muted);
+            letter-spacing: 0;
         }
 
         .nav {
             display: flex;
             align-items: center;
-            gap: 24px;
-            font-size: 14px;
-            font-weight: 600;
+            gap: 1.5rem;
+            font-size: 0.9375rem;
+            font-weight: 500;
         }
 
-        .nav a { text-decoration: none; }
-        .nav a:hover { text-decoration: underline; }
-
-        .nav .tiny-button {
-            border: 1px solid var(--ink);
-            padding: 10px 18px;
-            border-radius: 30px;
-            box-shadow: 0 2px 0 var(--ink);
+        .nav a {
+            text-decoration: none;
+            min-height: 44px;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 0.375rem;
+            color: var(--ink);
+            transition: opacity var(--dur-fast) var(--ease-out);
         }
 
+        .nav .nav-muted {
+            color: var(--muted);
+        }
+
+        .nav .tiny-button {
+            border: 1px solid var(--line-strong);
+            background-color: var(--surface);
+            padding: 0 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+        }
+
+        .nav .tiny-button:active {
+            transform: scale(0.97);
+        }
+
+        /* Hero Section — Asymmetric Editorial Split */
         .hero {
-            position: relative;
-            padding: 72px 0 64px;
+            padding: 3.75rem 0 3.25rem;
             display: grid;
-            grid-template-columns: 1.45fr 1fr;
-            gap: 25px;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 3rem;
             align-items: center;
+            border-bottom: 1px solid var(--line);
         }
 
-        .eyebrow {
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            color: #4a5c28;
-        }
-
-        .eyebrow:before {
-            content: '';
-            width: 7px;
-            height: 7px;
-            background: #6c843c;
-            border-radius: 50%;
+        .hero-copy {
+            min-width: 0;
         }
 
         h1 {
-            font-size: clamp(48px, 5.5vw, 76px);
-            line-height: 1.03;
-            letter-spacing: -4px;
-            margin: 22px 0;
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4.125rem);
+            line-height: 1.04;
+            letter-spacing: -0.035em;
+            margin: 0 0 1.25rem;
             font-weight: 800;
-        }
-
-        h1 span {
-            position: relative;
-            display: inline-block;
-            z-index: 0;
-        }
-
-        h1 span:after {
-            content: '';
-            position: absolute;
-            background: var(--lime);
-            height: 24%;
-            left: -4px;
-            right: -6px;
-            bottom: 2px;
-            transform: rotate(-2deg);
-            z-index: -1;
+            color: var(--ink);
+            text-wrap: balance;
+            overflow-wrap: break-word;
+            min-width: 0;
         }
 
         .intro {
             color: var(--muted);
-            font-size: 17px;
+            font-size: 1.0625rem;
             line-height: 1.6;
-            max-width: 440px;
-            margin: 0 0 26px;
+            max-width: 48ch;
+            margin: 0 0 1.75rem;
+            text-wrap: pretty;
         }
 
         .button {
             display: inline-flex;
-            gap: 24px;
+            gap: 0.625rem;
             align-items: center;
             text-decoration: none;
-            padding: 16px 24px;
-            border: 2px solid var(--ink);
-            border-radius: 14px;
-            background: var(--ink);
-            color: var(--paper);
-            font-size: 14px;
-            font-weight: 700;
-            box-shadow: 0 4px 0 #a8b28b;
-            transition: transform .12s;
+            min-height: 46px;
+            padding: 0 1.375rem;
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-sm);
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            font-size: 0.9375rem;
+            font-weight: 600;
+            transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
         }
 
-        .button:hover { transform: translateY(-2px); }
-        .button:active { transform: translateY(3px); box-shadow: none; }
+        .button:active {
+            transform: scale(0.97);
+        }
 
-        .hero-art { width: 100%; max-width: 430px; justify-self: end; }
-        .hero-art svg { display: block; width: 100%; }
+        /* Architectural Ecosystem Diagram (diagram-design + archify principles) */
+        .hero-schematic {
+            width: 100%;
+            min-width: 0;
+            background-color: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
 
-        .hero-caption {
-            text-align: center;
-            font-family: Georgia, serif;
-            font-style: italic;
-            font-size: 15px;
-            color: var(--muted);
-            transform: rotate(-3deg);
-            margin-top: -8px;
+        .hero-schematic svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Directory Section */
+        .directory {
+            padding: 3rem 0 2rem;
         }
 
         .section-head {
             display: flex;
-            align-items: flex-end;
+            align-items: baseline;
             justify-content: space-between;
-            margin: 0 0 25px;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
         }
 
-        h2 { font-size: 30px; letter-spacing: -1px; margin: 0; }
-        .section-head p { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+        h2 {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 2.5vw, 2rem);
+            letter-spacing: -0.025em;
+            line-height: 1.15;
+            margin: 0;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .section-head p {
+            font-size: 0.9375rem;
+            color: var(--muted);
+            margin: 0.375rem 0 0;
+            max-width: 58ch;
+        }
 
         .count {
-            font: 12px monospace;
-            font-weight: 700;
+            font-family: var(--font-mono);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
             color: var(--muted);
             white-space: nowrap;
             flex-shrink: 0;
-            margin-left: 15px;
-            background: #e9ece0;
-            padding: 4px 10px;
-            border-radius: 8px;
+            background-color: var(--surface-recessed);
+            border: 1px solid var(--line);
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-sm);
         }
 
         .toolbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 20px;
-            margin-bottom: 30px;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
         }
 
-        .filters { display: flex; gap: 7px; flex-wrap: wrap; }
+        .filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
 
         .filter {
-            background: transparent;
+            background-color: var(--surface);
             border: 1px solid var(--line);
             color: var(--muted);
-            border-radius: 30px;
-            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            min-height: 44px;
+            padding: 0 1rem;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 0.875rem;
             font-weight: 600;
-            transition: all 0.15s ease;
+            transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+        }
+
+        .filter:active {
+            transform: scale(0.97);
         }
 
         .filter[aria-pressed="true"] {
-            background: var(--ink);
+            background-color: var(--ink);
             border-color: var(--ink);
             color: var(--paper);
         }
 
         .search {
             display: flex;
-            gap: 10px;
+            gap: 0.625rem;
             align-items: center;
-            border: 1px solid #c6c9ba;
-            border-radius: 30px;
-            padding: 0 16px;
-            width: 250px;
-            background: #fffdf8;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            padding: 0 0.875rem;
+            width: 280px;
+            max-width: 100%;
+            min-height: 44px;
+            background-color: var(--surface);
+            color: var(--muted);
         }
 
         .search input {
             min-width: 0;
             width: 100%;
             border: 0;
-            background: transparent;
+            background-color: transparent;
             outline: none;
-            padding: 12px 0;
+            padding: 0.5rem 0;
             color: var(--ink);
-            font-size: 13px;
+            font-size: 1rem;
         }
 
-        .search:focus-within { outline: 2px solid #658323; outline-offset: 3px; }
+        .search:focus-within {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
 
+        /* Asymmetric 12-Column Directory Grid */
         .grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            gap: 1.25rem;
         }
 
         .card {
-            border: 1px solid #cacdbc;
-            border-radius: 22px;
-            background: #fcfbf5;
-            overflow: hidden;
-            transition: transform .15s, box-shadow .15s;
+            grid-column: span 4;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background-color: var(--surface);
+            box-shadow: var(--shadow-card);
+            transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
             position: relative;
+            min-width: 0;
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 0 #dadfcc;
+        .card.featured {
+            grid-column: span 6;
         }
 
-        .card-link { display: block; text-decoration: none; height: 100%; }
-
-        .art {
-            height: 230px;
-            position: relative;
-            background: #e8edd6;
-            overflow: hidden;
+        .card-link {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-decoration: none;
+            height: 100%;
+            padding: 1.5rem;
+            gap: 1.25rem;
         }
 
-        .art svg { width: 100%; height: 100%; display: block; }
-
-        .index {
-            position: absolute;
-            top: 18px;
-            left: 20px;
-            font: 9px monospace;
-            letter-spacing: 1px;
-            opacity: .75;
-            font-weight: 700;
+        .card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
         }
 
-        .art-note {
-            position: absolute;
-            bottom: 15px;
-            right: 18px;
-            font: italic 15px Georgia, serif;
-            transform: rotate(-4deg);
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background-color: var(--surface-recessed);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
         }
 
-        .card-body { padding: 24px; }
-        .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        h3 { font-size: 24px; letter-spacing: -1px; margin: 0; font-weight: 700; }
+        .card.featured .card-icon {
+            background-color: var(--accent-tint);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
 
         .tag {
-            font-size: 10px;
-            font-weight: 700;
-            padding: 4px 10px;
-            border: 1px solid #d7dace;
-            border-radius: 30px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: 0.25rem 0.625rem;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
             color: var(--muted);
-            text-transform: uppercase;
+            background-color: var(--paper);
+            white-space: nowrap;
         }
 
-        .card-body p {
-            font-size: 14px;
-            line-height: 1.6;
+        .card-content {
+            min-width: 0;
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.375rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin: 0 0 0.5rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .card-content p {
+            font-size: 0.9375rem;
+            line-height: 1.55;
             color: var(--muted);
-            min-height: 66px;
-            margin: 12px 0 20px;
+            margin: 0;
+            text-wrap: pretty;
         }
 
         .launch {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border: 1px solid var(--ink);
-            border-radius: 11px;
-            padding: 12px 15px;
-            font-size: 13px;
-            font-weight: 700;
-            box-shadow: 0 3px 0 var(--ink);
-            background: #fff;
-            transition: background 0.15s ease;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--ink);
         }
 
-        .launch span { font-size: 18px; font-weight: 400; }
-        .card:hover .launch { background: var(--lime); }
-
-        /* Card color themes */
-        .vidya .art { background: #e6ebd0; }
-        .drop .art { background: #d1e9eb; }
-        .vol .art { background: #e2edd5; }
-        .slides .art { background: #ede2d5; }
-        .math .art { background: #ffe9d9; }
-        .sound .art { background: #e9e0f2; }
-        .imglab .art { background: #fbebd8; }
-        .horror .art { background: #e2e4e8; }
+        .launch-icon {
+            display: inline-flex;
+            color: var(--accent);
+            transition: transform var(--dur-fast) var(--ease-out);
+        }
 
         .empty {
-            padding: 55px;
+            padding: 3rem 1.5rem;
             text-align: center;
-            border: 1px dashed #b6bcaa;
-            border-radius: 20px;
+            border: 1px dashed var(--line-strong);
+            border-radius: var(--radius-md);
+            background-color: var(--surface);
             grid-column: 1 / -1;
         }
 
+        .empty h3 {
+            margin-bottom: 0.375rem;
+        }
+
+        .empty p {
+            color: var(--muted);
+            margin: 0 0 1.25rem;
+        }
+
         .empty button {
-            background: var(--lime);
-            border: 1px solid var(--ink);
-            padding: 12px 20px;
-            border-radius: 12px;
+            background-color: var(--accent);
+            color: var(--accent-ink);
+            border: 1px solid var(--accent);
+            min-height: 44px;
+            padding: 0 1.25rem;
+            border-radius: var(--radius-sm);
             cursor: pointer;
-            font-weight: 700;
-            margin-top: 10px;
+            font-weight: 600;
         }
 
         /* Workbench Section */
         .workbench {
-            margin: 64px 0 55px;
-            padding: 30px;
+            margin: 2.5rem 0 3.5rem;
+            padding: 2rem;
             border: 1px solid var(--line);
-            border-radius: 20px;
-            background: #eeeee4;
+            border-radius: var(--radius-lg);
+            background-color: var(--surface-recessed);
         }
-
-        .workbench h2 { font-size: 23px; font-weight: 700; }
 
         .tools {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-top: 22px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 0.75rem;
+            margin-top: 1.25rem;
         }
 
         .tool {
             text-decoration: none;
-            border: 1px solid #c8cdbc;
-            background: var(--paper);
-            border-radius: 12px;
-            padding: 16px 18px;
-            font-size: 14px;
+            border: 1px solid var(--line);
+            background-color: var(--surface);
+            border-radius: var(--radius-sm);
+            padding: 0.875rem 1rem;
+            font-size: 0.9375rem;
             font-weight: 600;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.75rem;
             min-height: 60px;
-            transition: background 0.15s ease;
+            transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
         }
 
-        .tool:hover { background: var(--lime); }
-        .tool small { display: block; color: var(--muted); font-size: 11px; margin-top: 4px; font-weight: normal; }
+        .tool small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.8125rem;
+            margin-top: 0.15rem;
+            font-weight: 400;
+        }
 
         /* Apps Footer */
         footer.apps-footer {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
+            gap: 1rem;
             border-top: 1px solid var(--line);
-            padding: 26px 0 36px;
-            font-size: 12px;
+            padding: 1.75rem 0 2.5rem;
+            font-size: 0.875rem;
             color: var(--muted);
         }
 
-        footer.apps-footer a { text-decoration: none; }
-        footer.apps-footer a:hover { text-decoration: underline; }
-        .footer-note { font: italic 15px Georgia, serif; }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        footer.apps-footer a {
+            text-decoration: none;
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+        }
 
         /* ========================================================================= */
         /* 3. AUTH LOADING VIEW (Preserved for Cross-Origin Supabase SSO)            */
@@ -829,36 +774,37 @@
             position: fixed;
             inset: 0;
             z-index: 100;
-            background: #050508;
-            color: #fff;
+            background-color: var(--dark-bg);
+            color: var(--dark-ink);
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 20px;
+            gap: 1rem;
             text-align: center;
-            padding: 30px;
+            padding: 2rem;
         }
 
         .spinner {
-            width: 44px;
-            height: 44px;
-            border: 3px solid rgba(255, 255, 255, 0.15);
-            border-top-color: var(--accent-cyan);
-            border-right-color: #a855f7;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--dark-line);
+            border-top-color: var(--dark-accent);
             border-radius: 50%;
-            animation: spin .8s linear infinite;
+            animation: spin 0.8s linear infinite;
         }
 
         .auth-title {
+            font-family: var(--font-display);
             font-size: 1.25rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: -0.02em;
         }
 
         .auth-sub {
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.9rem;
+            color: var(--dark-muted);
+            font-size: 0.9375rem;
+            max-width: 42ch;
         }
 
         @keyframes spin {
@@ -867,28 +813,107 @@
 
         [hidden] { display: none !important; }
 
-        /* Responsive Media Queries */
-        @media(max-width: 1050px) {
-            .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .tools { grid-template-columns: repeat(2, 1fr); }
-            .hero { grid-template-columns: 1.3fr 1fr; }
+        /* Hover-only interactions gated for pointer devices */
+        @media (hover: hover) {
+            .cs-btn-primary:hover {
+                opacity: 0.92;
+                transform: translateY(-1px);
+            }
+            .cs-footer-links a:hover,
+            .nav a:hover,
+            footer.apps-footer a:hover {
+                text-decoration: underline;
+                text-underline-offset: 3px;
+            }
+            .nav .tiny-button:hover {
+                border-color: var(--ink);
+                text-decoration: none;
+            }
+            .button:hover {
+                background-color: var(--accent-hover);
+                border-color: var(--accent-hover);
+                transform: translateY(-1px);
+            }
+            .filter:hover:not([aria-pressed="true"]) {
+                border-color: var(--ink);
+                color: var(--ink);
+            }
+            .card:hover {
+                transform: translateY(-2px);
+                border-color: var(--line-strong);
+                box-shadow: var(--shadow-lift);
+            }
+            .card:hover .launch-icon {
+                transform: translateX(3px);
+            }
+            .tool:hover {
+                border-color: var(--accent);
+                transform: translateY(-1px);
+            }
         }
 
-        @media(max-width: 768px) {
-            .shell { padding: 0 22px; }
-            header.apps-header { padding: 22px 0; }
-            .brand { font-size: 22px; }
-            .hero { padding: 42px 0 36px; display: block; }
-            h1 { font-size: 48px; letter-spacing: -2.5px; }
-            .hero-art { max-width: 300px; margin: 24px auto 0; }
-            .hero-art svg { height: 230px; }
-            .grid { grid-template-columns: 1fr; gap: 20px; }
-            .toolbar { flex-direction: column; align-items: stretch; }
-            .search { width: 100%; }
-            .tools { grid-template-columns: 1fr; }
-            .wwdc-text-container { font-size: clamp(3rem, 14vw, 5.5rem); }
-            .cs-footer { flex-direction: column; gap: 12px; text-align: center; }
-            footer.apps-footer { flex-direction: column; gap: 12px; text-align: center; }
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2rem;
+                padding: 2.75rem 0 2.5rem;
+            }
+            .card,
+            .card.featured {
+                grid-column: span 6;
+            }
+            .tools {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .shell {
+                padding: 0 1.25rem;
+            }
+            header.apps-header {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+            .nav {
+                width: 100%;
+                justify-content: space-between;
+                gap: 0.75rem;
+            }
+            .card,
+            .card.featured {
+                grid-column: span 12;
+            }
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .search {
+                width: 100%;
+            }
+            .workbench {
+                padding: 1.25rem;
+            }
+            .tools {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .cs-footer,
+            footer.apps-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
     <script src="/haptics.js" defer></script>
@@ -896,392 +921,428 @@
 <body>
 
     <!-- ========================================================================= -->
-    <!-- 1. APEX DOMAIN (d-verse.in): COMING SOON IN D'UI / D'VERSE FONT & GLOW    -->
+    <!-- 1. APEX DOMAIN (d-verse.in): COMING SOON STUDIO VIEW                      -->
     <!-- ========================================================================= -->
     <div id="coming-soon-view">
-        <!-- Main WWDC / D'UI Optical Text Effect -->
-        <main class="wwdc-stage">
-            <div class="wwdc-text-container" id="wwdcText">
-                <!-- Ambient Chromatic Aberration Bloom -->
-                <div class="bloom-amber"></div>
-                <div class="bloom-white"></div>
-                <div class="bloom-cyan"></div>
-                <div class="bloom-ambient"></div>
+        <header class="cs-header">
+            <a class="cs-brand" href="https://d-verse.in/" aria-label="D’Verse Home">
+                <span class="cs-brand-mark" aria-hidden="true">d</span>
+                <span>D’Verse</span>
+            </a>
+            <a class="cs-btn-primary" href="https://apps.d-verse.in/">
+                <span>Open Apps Launchpad</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                </svg>
+            </a>
+        </header>
 
-                <!-- 9-Stage Optical Physics Typography Stack -->
-                <span class="layer-base">Coming Soon</span>
-                <span class="layer-stroke" aria-hidden="true">Coming Soon</span>
-                <span class="layer-top-catch" aria-hidden="true">Coming Soon</span>
-                <span class="layer-metal-light" aria-hidden="true">Coming Soon</span>
-                <span class="layer-opposite-rim" aria-hidden="true">Coming Soon</span>
-                <span class="layer-amber-fringe" aria-hidden="true">Coming Soon</span>
-                <span class="layer-cyan-fringe" aria-hidden="true">Coming Soon</span>
-                <span class="layer-core-bloom" aria-hidden="true">Coming Soon</span>
-                <span class="layer-apex-filament" aria-hidden="true">Coming Soon</span>
+        <main class="cs-stage" id="wwdcText">
+            <h1 class="cs-display"><span class="cs-display-sheen">Coming Soon</span></h1>
+            <p class="cs-lead">The main D’Verse portal is being assembled. The micro-tools and creative studios are already live on the Apps Launchpad.</p>
+            <div class="cs-actions">
+                <a class="cs-btn-primary" href="https://apps.d-verse.in/">
+                    <span>Explore D’Verse Apps</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                    </svg>
+                </a>
             </div>
         </main>
 
-        <!-- Minimal Bottom Footer -->
         <footer class="cs-footer">
-            <span>&copy; 2026 D'Verse by Dhairya Shah</span>
-            <span>
-                <a href="https://apps.d-verse.in/">Apps</a> &bull; 
-                <a href="https://tunes.d-verse.in/">D'Tunes</a> &bull; 
-                <a href="https://ai.d-verse.in/">D'Ai</a> &bull; 
-                <a href="https://games.d-verse.in/">D'Games</a> &bull; 
-                <a href="https://quest.d-verse.in/">D'Quest</a>
-            </span>
+            <span>&copy; 2026 D’Verse by Dhairya Shah</span>
+            <nav class="cs-footer-links" aria-label="D’Verse Ecosystem">
+                <a href="https://apps.d-verse.in/">Apps</a>
+                <a href="https://tunes.d-verse.in/">D’Tunes</a>
+                <a href="https://ai.d-verse.in/">D’Ai</a>
+                <a href="https://games.d-verse.in/">D’Games</a>
+                <a href="https://quest.d-verse.in/">D’Quest</a>
+            </nav>
         </footer>
     </div>
 
     <!-- ========================================================================= -->
-    <!-- 2. SUBDOMAIN (apps.d-verse.in): SMALL APPS ONLY LAUNCHPAD                 -->
+    <!-- 2. SUBDOMAIN (apps.d-verse.in): SMALL APPS LAUNCHPAD                      -->
     <!-- ========================================================================= -->
     <div id="apps-view">
         <a class="skip" href="#apps">Skip to apps</a>
         <div class="shell">
-            
+
             <header class="apps-header">
-                <a class="brand" href="https://apps.d-verse.in/" aria-label="D'Verse Apps Launchpad">
+                <a class="brand" href="https://apps.d-verse.in/" aria-label="D’Verse Apps Launchpad">
                     <span class="brand-icon" aria-hidden="true">d</span>
-                    D'Verse<span style="color:#909780;font-size:16px">/ apps</span>
+                    <span>D’Verse</span>
+                    <span class="brand-sub">Apps</span>
                 </a>
                 <nav class="nav" aria-label="Main navigation">
-                    <a href="#apps">Explore Apps</a>
-                    <a class="tiny-button" href="#workbench">The workbench 
-                        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path d="M6 18 18 6M6 6h12v12"/>
-                        </svg>
-                    </a>
-                    <a href="https://d-verse.in/" style="color:#64685b;font-size:13px;" title="D'Verse Main Domain">d-verse.in &nearr;</a>
+                    <a href="#apps">Directory</a>
+                    <a class="tiny-button" href="#workbench">Workbench</a>
+                    <a class="nav-muted" href="https://d-verse.in/" title="D’Verse Main Domain">d-verse.in</a>
                 </nav>
             </header>
 
             <main>
                 <!-- Hero Section -->
                 <section class="hero" aria-labelledby="hero-title">
-                    <div>
-                        <div class="eyebrow">A LITTLE UNIVERSE OF POSSIBILITIES</div>
-                        <h1 id="hero-title">Big ideas.<br>Little apps.<br><span>All yours.</span></h1>
-                        <p class="intro">A collection of lightweight utilities, creative experiments, and focused mini-apps built for curious minds. No noise. Just craft.</p>
-                        <a class="button" href="#apps">Find your next tool <span aria-hidden="true">&darr;</span></a>
+                    <div class="hero-copy">
+                        <h1 id="hero-title">Focused browser tools, ready in one tab.</h1>
+                        <p class="intro">Lightweight utilities, creative studios, and study apps built by Dhairya Shah for everyday work and play.</p>
+                        <a class="button" href="#apps">
+                            <span>Browse all tools</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 5v14"/><path d="m6 13 6 6 6-6"/>
+                            </svg>
+                        </a>
                     </div>
-                    <div class="hero-art">
-                        <svg viewBox="0 0 440 370" role="img" aria-label="A playful orbit of small tools and learning apps">
-                            <ellipse cx="225" cy="184" rx="192" ry="127" transform="rotate(-18 225 184)" fill="none" stroke="#b7bfa4" stroke-dasharray="5 7"/>
-                            <circle cx="225" cy="184" r="109" fill="#e8ecd9"/>
-                            <g transform="rotate(-9 223 186)">
-                                <rect x="155" y="117" width="143" height="155" rx="36" fill="#272b22"/>
-                                <rect x="151" y="105" width="143" height="155" rx="36" fill="#d4ef78" stroke="#272b22" stroke-width="3"/>
-                                <text x="179" y="223" font-family="Georgia,serif" font-weight="bold" font-size="112" fill="#272b22">d</text>
-                                <path d="M264 127l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#272b22"/>
-                            </g>
-                            <g transform="rotate(14 343 91)">
-                                <rect x="303" y="48" width="81" height="81" rx="21" fill="#cddcf6" stroke="#272b22" stroke-width="2"/>
-                                <path d="M342 101V70l21-4v29M342 71l21-5" stroke="#272b22" stroke-width="4"/>
-                                <ellipse cx="335" cy="101" rx="9" ry="6" fill="#272b22"/>
-                                <ellipse cx="356" cy="95" rx="9" ry="6" fill="#272b22"/>
-                            </g>
-                            <g transform="rotate(-16 92 155)">
-                                <rect x="46" y="113" width="88" height="78" rx="22" fill="#ffd0c0" stroke="#272b22" stroke-width="2"/>
-                                <path d="M65 151h23m-11-11v23" stroke="#272b22" stroke-width="6" stroke-linecap="round"/>
-                                <circle cx="113" cy="147" r="5" fill="#272b22"/>
-                                <circle cx="103" cy="160" r="5" fill="#272b22"/>
-                            </g>
-                            <g transform="rotate(9 340 276)">
-                                <rect x="303" y="243" width="75" height="75" rx="19" fill="#f9f5e6" stroke="#272b22" stroke-width="2"/>
-                                <path d="M318 258q12-3 23 3 12-6 24-3v36q-13-3-24 3-12-6-23-3z" fill="#d4dfb3" stroke="#272b22" stroke-width="2"/>
-                                <path d="M341 261v36" stroke="#272b22" stroke-width="2"/>
-                            </g>
-                            <path d="M147 36l5 16 16 5-16 5-5 16-5-16-16-5 16-5zM93 277l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#272b22"/>
-                            <circle cx="404" cy="174" r="7" fill="#ff886d"/>
-                            <circle cx="194" cy="325" r="5" fill="#879655"/>
+
+                    <div class="hero-schematic">
+                        <svg viewBox="0 0 460 280" role="img" aria-labelledby="dverse-map-title dverse-map-desc">
+                            <title id="dverse-map-title">D’Verse Apps architecture overview</title>
+                            <desc id="dverse-map-desc">A schematic connecting D’Verse Apps to its core categories: Tools, Create, Audio, Learn, and Play.</desc>
+                            <!-- Orthogonal connectors -->
+                            <path d="M168 140 H224 V44 H260" fill="none" stroke="#b5b0a0" stroke-width="1.5"/>
+                            <path d="M224 140 V108 H260" fill="none" stroke="#b5b0a0" stroke-width="1.5"/>
+                            <path d="M224 140 V172 H260" fill="none" stroke="#b5b0a0" stroke-width="1.5"/>
+                            <path d="M224 140 V236 H260" fill="none" stroke="#b5b0a0" stroke-width="1.5"/>
+                            <circle cx="224" cy="140" r="3.5" fill="#b8441e"/>
+
+                            <!-- Focal Hub Node -->
+                            <rect x="20" y="104" width="148" height="72" rx="6" fill="#faf8f3" stroke="#b8441e" stroke-width="1.75"/>
+                            <text x="36" y="134" font-family="'Bricolage Grotesque', sans-serif" font-size="16" font-weight="700" fill="#1c1e19">D’Verse Apps</text>
+                            <text x="36" y="156" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#575a4f">apps.d-verse.in</text>
+
+                            <!-- Satellite Tool Nodes -->
+                            <rect x="260" y="20" width="180" height="48" rx="6" fill="#f4f1ea" stroke="#d6d2c4" stroke-width="1.5"/>
+                            <text x="276" y="42" font-family="'Instrument Sans', sans-serif" font-size="13" font-weight="600" fill="#1c1e19">D-Drop</text>
+                            <text x="276" y="58" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#575a4f">Zero-knowledge vault</text>
+
+                            <rect x="260" y="84" width="180" height="48" rx="6" fill="#f4f1ea" stroke="#d6d2c4" stroke-width="1.5"/>
+                            <text x="276" y="106" font-family="'Instrument Sans', sans-serif" font-size="13" font-weight="600" fill="#1c1e19">Worlds &amp; PollyText</text>
+                            <text x="276" y="122" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#575a4f">3D splats &amp; LLM arena</text>
+
+                            <rect x="260" y="148" width="180" height="48" rx="6" fill="#f4f1ea" stroke="#d6d2c4" stroke-width="1.5"/>
+                            <text x="276" y="170" font-family="'Instrument Sans', sans-serif" font-size="13" font-weight="600" fill="#1c1e19">Horror Remote &amp; Audio</text>
+                            <text x="276" y="186" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#575a4f">WebRTC sync &amp; leveler</text>
+
+                            <rect x="260" y="212" width="180" height="48" rx="6" fill="#f4f1ea" stroke="#d6d2c4" stroke-width="1.5"/>
+                            <text x="276" y="234" font-family="'Instrument Sans', sans-serif" font-size="13" font-weight="600" fill="#1c1e19">D-Vidya &amp; Math Duel</text>
+                            <text x="276" y="250" font-family="'IBM Plex Mono', monospace" font-size="10.5" fill="#575a4f">Study &amp; timed drills</text>
                         </svg>
-                        <div class="hero-caption">small apps with big precision</div>
                     </div>
                 </section>
 
-                <!-- Apps Directory (ONLY SMALL APPS) -->
-                <section id="apps" aria-labelledby="apps-title">
+                <!-- Apps Directory -->
+                <section class="directory" id="apps" aria-labelledby="apps-title">
                     <div class="section-head">
                         <div>
-                            <h2 id="apps-title">Small Apps & Tools</h2>
-                            <p>Hand-crafted micro-apps for everyday learning, audio, play, and productivity.</p>
+                            <h2 id="apps-title">Apps directory</h2>
+                            <p>Filter by discipline or search by keyword to jump directly into a tool.</p>
                         </div>
-                        <span class="count" id="result-count" aria-live="polite">08 APPS</span>
+                        <span class="count" id="result-count" aria-live="polite">11 apps</span>
                     </div>
 
                     <div class="toolbar">
                         <div class="filters" role="group" aria-label="Filter apps">
-                            <button class="filter" data-filter="All" aria-pressed="true">All</button>
-                            <button class="filter" data-filter="Learn" aria-pressed="false">Learn</button>
-                            <button class="filter" data-filter="Tools" aria-pressed="false">Tools</button>
-                            <button class="filter" data-filter="Audio" aria-pressed="false">Audio</button>
-                            <button class="filter" data-filter="Create" aria-pressed="false">Create</button>
-                            <button class="filter" data-filter="Play" aria-pressed="false">Play</button>
+                            <button class="filter" type="button" data-filter="All" aria-pressed="true">All</button>
+                            <button class="filter" type="button" data-filter="Tools" aria-pressed="false">Tools</button>
+                            <button class="filter" type="button" data-filter="Create" aria-pressed="false">Create</button>
+                            <button class="filter" type="button" data-filter="Audio" aria-pressed="false">Audio</button>
+                            <button class="filter" type="button" data-filter="Learn" aria-pressed="false">Learn</button>
+                            <button class="filter" type="button" data-filter="Play" aria-pressed="false">Play</button>
                         </div>
                         <label class="search">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <circle cx="10" cy="10" r="6"/>
-                                <path d="m15 15 6 6"/>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"/>
+                                <path d="m20 20-3.5-3.5"/>
                             </svg>
-                            <input id="search" type="search" aria-label="Search small apps" placeholder="Find a small app..." autocomplete="off">
+                            <input id="search" type="search" aria-label="Search small apps" placeholder="Search tools, audio, 3D..." autocomplete="off">
                         </label>
                     </div>
 
                     <div class="grid">
-                        
-                        <!-- 1. D-Vidya -->
-                        <article class="card vidya" data-category="Learn" data-search="d-vidya make it click. mock tests, flashcards, and an ai tutor for your next lightbulb moment.">
-                            <a class="card-link" href="/dvidya/" aria-label="Open D-Vidya">
-                                <div class="art">
-                                    <span class="index">01 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <rect x="91" y="124" width="142" height="87" rx="8" fill="#fcf8e8" stroke="#2c382e" stroke-width="3"/>
-                                        <path d="M162 134v77m-59-62h42m-42 15h36m40-15h41m-41 15h34" stroke="#a3a98e" stroke-width="3"/>
-                                        <path d="M108 84l4-37 34 23q20-9 39 0l33-23 0 42q11 33-18 58-38 26-73-1-24-24-19-62z" fill="#879655" stroke="#2c382e" stroke-width="3"/>
-                                        <circle cx="141" cy="96" r="23" fill="#faf7e9"/>
-                                        <circle cx="185" cy="96" r="23" fill="#faf7e9"/>
-                                        <circle cx="144" cy="97" r="7" fill="#2c382e"/>
-                                        <circle cx="182" cy="97" r="7" fill="#2c382e"/>
-                                        <path d="M155 112l8 11 8-11" fill="#e9ad56"/>
-                                        <path d="M265 60v20m-10-10h20" stroke="#2c382e" stroke-width="3"/>
-                                    </svg>
-                                    <span class="art-note">Make it click.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>D-Vidya</h3>
-                                        <span class="tag">Learn</span>
-                                    </div>
-                                    <p>Interactive mock tests, flashcards, and an AI tutor for your next study breakthrough.</p>
-                                    <span class="launch">Start learning <span>&rarr;</span></span>
-                                </div>
-                            </a>
-                        </article>
 
-                        <!-- 2. D-Drop -->
-                        <article class="card drop" data-category="Tools" data-search="d-drop send. then disappear. a temporary home for files and text, encrypted right in your browser.">
+                        <!-- 1. D-Drop (Featured Lead) -->
+                        <article class="card featured drop" data-category="Tools" data-search="d-drop send disappear temporary home files text encrypted zero knowledge vault code">
                             <a class="card-link" href="/drop/" aria-label="Open D-Drop">
-                                <div class="art">
-                                    <span class="index">02 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <path d="M163 45q-67 80-67 112a67 67 0 00134 0q0-32-67-112z" fill="#519bba" stroke="#213e4d" stroke-width="3"/>
-                                        <rect x="141" y="142" width="44" height="39" rx="7" fill="#eef7f5" stroke="#213e4d" stroke-width="3"/>
-                                        <path d="M149 142v-12a14 14 0 0128 0v12" fill="none" stroke="#213e4d" stroke-width="5"/>
-                                        <circle cx="163" cy="158" r="4" fill="#213e4d"/>
-                                        <path d="M119 173q3 16 17 24M68 78v20m-10-10h20m167 83v20m-10-10h20" fill="none" stroke="#213e4d" stroke-width="3" stroke-linecap="round"/>
-                                    </svg>
-                                    <span class="art-note">Send. Then disappear.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>D-Drop</h3>
-                                        <span class="tag">Tools</span>
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="4" y="11" width="16" height="10" rx="2"/>
+                                            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                                        </svg>
                                     </div>
-                                    <p>A temporary encrypted home for files and text. Zero knowledge, client-side secure.</p>
-                                    <span class="launch">Open Drop <span>&rarr;</span></span>
+                                    <span class="tag">Tools</span>
                                 </div>
+                                <div class="card-content">
+                                    <h3>D-Drop</h3>
+                                    <p>Temporary encrypted vault for files and text. Client-side AES-GCM encryption with self-expiring 6-character codes.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Open D-Drop</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
                             </a>
                         </article>
 
-                        <!-- 3. Stable Volume Web -->
-                        <article class="card vol" data-category="Audio" data-search="stable volume web keep it level. browser audio compressor and loudness normalizer.">
-                            <a class="card-link" href="/stablevolume/" aria-label="Open Stable Volume">
-                                <div class="art">
-                                    <span class="index">03 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <rect x="68" y="70" width="188" height="116" rx="28" fill="#fdfcf1" stroke="#272b22" stroke-width="3"/>
-                                        <rect x="94" y="112" width="12" height="32" rx="6" fill="#272b22"/>
-                                        <rect x="116" y="94" width="12" height="68" rx="6" fill="#d4ef78" stroke="#272b22" stroke-width="2"/>
-                                        <rect x="138" y="104" width="12" height="48" rx="6" fill="#272b22"/>
-                                        <rect x="160" y="86" width="12" height="84" rx="6" fill="#d4ef78" stroke="#272b22" stroke-width="2"/>
-                                        <rect x="182" y="100" width="12" height="56" rx="6" fill="#272b22"/>
-                                        <rect x="204" y="114" width="12" height="28" rx="6" fill="#272b22"/>
-                                        <path d="M50 128h18m188 0h18" stroke="#272b22" stroke-width="3" stroke-linecap="round"/>
-                                    </svg>
-                                    <span class="art-note">Keep it level.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>Stable Volume</h3>
-                                        <span class="tag">Audio</span>
-                                    </div>
-                                    <p>Web twin of the sound leveler. Level out loud spikes and quiet whispers right in browser.</p>
-                                    <span class="launch">Launch Leveler <span>&rarr;</span></span>
-                                </div>
-                            </a>
-                        </article>
-
-                        <!-- 4. AuraSlides -->
-                        <article class="card slides" data-category="Create" data-search="auraslides visual storytelling. ai slide studio to brainstorm and design presentations.">
-                            <a class="card-link" href="/auraslides/" aria-label="Open AuraSlides">
-                                <div class="art">
-                                    <span class="index">04 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <g transform="rotate(-6 150 125)">
-                                            <rect x="75" y="70" width="145" height="95" rx="14" fill="#272b22"/>
-                                            <rect x="71" y="66" width="145" height="95" rx="14" fill="#fdfaf0" stroke="#272b22" stroke-width="3"/>
-                                            <path d="M90 94h60m-60 16h85m-85 16h40" stroke="#272b22" stroke-width="4" stroke-linecap="round"/>
-                                        </g>
-                                        <g transform="rotate(8 190 140)">
-                                            <rect x="120" y="86" width="140" height="92" rx="14" fill="#d4ef78" stroke="#272b22" stroke-width="3"/>
-                                            <circle cx="160" cy="120" r="16" fill="#272b22"/>
-                                            <path d="M190 122h45m-45 14h30" stroke="#272b22" stroke-width="4" stroke-linecap="round"/>
-                                        </g>
-                                        <path d="M260 52l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" fill="#272b22"/>
-                                    </svg>
-                                    <span class="art-note">Visual storytelling.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>AuraSlides</h3>
-                                        <span class="tag">Create</span>
-                                    </div>
-                                    <p>AI slide studio to rapidly ideate, structure, and assemble polished presentations.</p>
-                                    <span class="launch">Open Studio <span>&rarr;</span></span>
-                                </div>
-                            </a>
-                        </article>
-
-                        <!-- 5. Math Duel -->
-                        <article class="card math" data-category="Play" data-search="maths math duel quick on the numbers. real-time arithmetic battles against the clock.">
-                            <a class="card-link" href="/maths/" aria-label="Open Math Duel">
-                                <div class="art">
-                                    <span class="index">05 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <rect x="72" y="64" width="180" height="128" rx="24" fill="#fff5ea" stroke="#272b22" stroke-width="3"/>
-                                        <circle cx="118" cy="112" r="26" fill="#ffd0c0" stroke="#272b22" stroke-width="2"/>
-                                        <text x="110" y="121" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="24" fill="#272b22">&plusmn;</text>
-                                        <circle cx="206" cy="144" r="26" fill="#d4ef78" stroke="#272b22" stroke-width="2"/>
-                                        <text x="198" y="153" font-family="'Plus Jakarta Sans',sans-serif" font-weight="800" font-size="24" fill="#272b22">&times;</text>
-                                        <path d="M142 142l40-40m0 40l-40-40" stroke="#272b22" stroke-width="5" stroke-linecap="round"/>
-                                    </svg>
-                                    <span class="art-note">Quick on numbers.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>Math Duel</h3>
-                                        <span class="tag">Play</span>
-                                    </div>
-                                    <p>Fast-paced real-time arithmetic battles. Train your lightning calculations and reflex speed.</p>
-                                    <span class="launch">Start Duel <span>&rarr;</span></span>
-                                </div>
-                            </a>
-                        </article>
-
-                        <!-- 6. Soundboard -->
-                        <article class="card sound" data-category="Audio" data-search="soundboard sound and fury. instant sound effects, reaction audio, and loops.">
-                            <a class="card-link" href="/soundboard/" aria-label="Open Soundboard">
-                                <div class="art">
-                                    <span class="index">06 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <rect x="70" y="62" width="184" height="132" rx="24" fill="#fcf9ff" stroke="#272b22" stroke-width="3"/>
-                                        <rect x="92" y="84" width="36" height="36" rx="10" fill="#d4ef78" stroke="#272b22" stroke-width="2"/>
-                                        <rect x="144" y="84" width="36" height="36" rx="10" fill="#272b22"/>
-                                        <rect x="196" y="84" width="36" height="36" rx="10" fill="#ffd0c0" stroke="#272b22" stroke-width="2"/>
-                                        <rect x="92" y="136" width="36" height="36" rx="10" fill="#272b22"/>
-                                        <rect x="144" y="136" width="36" height="36" rx="10" fill="#cddcf6" stroke="#272b22" stroke-width="2"/>
-                                        <rect x="196" y="136" width="36" height="36" rx="10" fill="#d4ef78" stroke="#272b22" stroke-width="2"/>
-                                    </svg>
-                                    <span class="art-note">Sound & fury.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>Soundboard</h3>
-                                        <span class="tag">Audio</span>
-                                    </div>
-                                    <p>Instant audio trigger pad loaded with clean SFX, atmosphere loops, and reaction cues.</p>
-                                    <span class="launch">Play Sounds <span>&rarr;</span></span>
-                                </div>
-                            </a>
-                        </article>
-
-                        <!-- 7. ImagePlayground -->
-                        <article class="card imglab" data-category="Create" data-search="imageplayground draw with words. text and image bot experimentation playground.">
-                            <a class="card-link" href="/imageplayground/" aria-label="Open ImagePlayground">
-                                <div class="art">
-                                    <span class="index">07 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <rect x="76" y="68" width="172" height="120" rx="20" fill="#fff9ef" stroke="#272b22" stroke-width="3"/>
-                                        <circle cx="120" cy="112" r="18" fill="#ffd0c0" stroke="#272b22" stroke-width="2"/>
-                                        <path d="M96 164l36-32 26 22 40-38 34 48H96z" fill="#d4ef78" stroke="#272b22" stroke-width="2.5"/>
-                                        <path d="M255 48l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#272b22"/>
-                                    </svg>
-                                    <span class="art-note">Draw with words.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>ImagePlayground</h3>
-                                        <span class="tag">Create</span>
-                                    </div>
-                                    <p>Visual prompt playground for experimenting with creative text-to-image synthesis models.</p>
-                                    <span class="launch">Try Playground <span>&rarr;</span></span>
-                                </div>
-                            </a>
-                        </article>
-
-                        <!-- 8. Horror Sync -->
-                        <article class="card horror" data-category="Play" data-search="horror sync remote multi-device synchronized audio and controller for spooky experiences.">
-                            <a class="card-link" href="/horror-sync/" aria-label="Open Horror Sync">
-                                <div class="art">
-                                    <span class="index">08 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <rect x="75" y="68" width="174" height="120" rx="20" fill="#212429" stroke="#272b22" stroke-width="3"/>
-                                        <path d="M162 92c-20 0-36 16-36 36v32l12-8 12 8 12-8 12 8 12-8 12 8v-32c0-20-16-36-36-36z" fill="#e8ecd9"/>
-                                        <circle cx="150" cy="120" r="4" fill="#212429"/>
-                                        <circle cx="174" cy="120" r="4" fill="#212429"/>
-                                        <path d="M120 74a48 48 0 0 0 0 68M204 74a48 48 0 0 1 0 68" stroke="#d4ef78" stroke-width="3" stroke-linecap="round"/>
-                                    </svg>
-                                    <span class="art-note">Sync the scares.</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>Horror Sync</h3>
-                                        <span class="tag">Play</span>
-                                    </div>
-                                    <p>Peer-to-peer synchronized audio controller for multi-room immersive horror games.</p>
-                                    <span class="launch">Sync Audio <span>&rarr;</span></span>
-                                </div>
-                            </a>
-                        </article>
-
-                        <!-- 9. Worlds (World Labs Studio) -->
-                        <article class="card worlds" data-category="Create" data-search="worlds world labs marble 3d volumetric gaussian splat generator explorable environment ai scene synthesis">
+                        <!-- 2. Worlds (Featured Lead) -->
+                        <article class="card featured worlds" data-category="Create" data-search="worlds world labs marble 3d volumetric gaussian splat generator explorable environment ai scene synthesis">
                             <a class="card-link" href="/worlds/" aria-label="Open World Labs Studio">
-                                <div class="art" style="background:#0f131a;">
-                                    <span class="index" style="color:#e59344;">09 / SMALL APPS</span>
-                                    <svg viewBox="0 0 324 256" aria-hidden="true">
-                                        <g transform="translate(162, 128)">
-                                            <polygon points="0,-60 52,-30 52,30 0,60 -52,30 -52,-30" fill="none" stroke="#e59344" stroke-width="3"/>
-                                            <line x1="0" y1="0" x2="0" y2="60" stroke="#e59344" stroke-width="2"/>
-                                            <line x1="0" y1="0" x2="52" y2="-30" stroke="#e59344" stroke-width="2"/>
-                                            <line x1="0" y1="0" x2="-52" y2="-30" stroke="#e59344" stroke-width="2"/>
-                                            <circle cx="0" cy="0" r="8" fill="#e59344"/>
-                                            <circle cx="28" cy="18" r="4" fill="#34d399"/>
-                                            <circle cx="-28" cy="18" r="4" fill="#38bdf8"/>
-                                            <circle cx="0" cy="-35" r="4" fill="#f59e0b"/>
-                                        </g>
-                                    </svg>
-                                    <span class="art-note" style="color:#e59344;">Marble 3D Synthesizer</span>
-                                </div>
-                                <div class="card-body">
-                                    <div class="card-top">
-                                        <h3>Worlds</h3>
-                                        <span class="tag">Create</span>
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/>
+                                            <path d="M12 22V12"/><path d="m21 7-9 5-9-5"/>
+                                        </svg>
                                     </div>
-                                    <p>Frontier 3D world synthesis with World Labs Marble. Generate explorable Gaussian Splats from text or images.</p>
-                                    <span class="launch">Generate Worlds <span>&rarr;</span></span>
+                                    <span class="tag">Create</span>
                                 </div>
+                                <div class="card-content">
+                                    <h3>Worlds</h3>
+                                    <p>3D world synthesis studio powered by World Labs Marble. Generate explorable Gaussian splats and meshes from text or images.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Open Worlds Studio</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 3. PollyText -->
+                        <article class="card pollytext" data-category="Tools" data-search="pollytext pollinations arena llm multi model text prompt comparison chat sandbox">
+                            <a class="card-link" href="/pollytext/" aria-label="Open PollyText">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="4" width="7" height="16" rx="1.5"/>
+                                            <rect x="14" y="4" width="7" height="16" rx="1.5"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Tools</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>PollyText</h3>
+                                    <p>Side-by-side LLM prompt arena with live HTML sandbox previews across Pollinations text models.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Open PollyText</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 4. Horror Remote -->
+                        <article class="card horror-remote" data-category="Play" data-search="horror remote scare controller peerjs sound effects prank remote trigger">
+                            <a class="card-link" href="/Horror-remote/" aria-label="Open Horror Remote">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M5 12a7 7 0 0 1 14 0"/>
+                                            <path d="M8.5 12a3.5 3.5 0 0 1 7 0"/>
+                                            <circle cx="12" cy="16" r="2"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Play</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Horror Remote</h3>
+                                    <p>Peer-to-peer remote trigger deck for staged horror sound cues, ambient loops, and hidden speaker playback.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Open Horror Remote</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 5. Horror Sync -->
+                        <article class="card horror" data-category="Play" data-search="horror sync remote multi-device synchronized audio controller spooky experiences">
+                            <a class="card-link" href="/horror-sync/" aria-label="Open Horror Sync">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12h3l2.5-6 4 12 3-8 2 2H22"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Play</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Horror Sync</h3>
+                                    <p>Two-phone WebRTC audio controller pairing synthesized horror effects with remote track playback.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Open Horror Sync</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 6. D-Vidya -->
+                        <article class="card vidya" data-category="Learn" data-search="d-vidya make it click mock tests flashcards ai tutor study breakthrough">
+                            <a class="card-link" href="/dvidya/" aria-label="Open D-Vidya">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Learn</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>D-Vidya</h3>
+                                    <p>Interactive mock tests, flashcards, and an AI tutor structured for focused exam prep.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Start learning</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 7. Stable Volume -->
+                        <article class="card vol" data-category="Audio" data-search="stable volume web keep it level browser audio compressor loudness normalizer">
+                            <a class="card-link" href="/stablevolume/" aria-label="Open Stable Volume">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 14v-4"/><path d="M8 17V7"/><path d="M12 20V4"/><path d="M16 17V7"/><path d="M20 14v-4"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Audio</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Stable Volume</h3>
+                                    <p>Browser loudness normalizer and dynamics compressor that levels loud spikes and soft whispers in real time.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Launch Leveler</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 8. AuraSlides -->
+                        <article class="card slides" data-category="Create" data-search="auraslides visual storytelling ai slide studio brainstorm design presentations">
+                            <a class="card-link" href="/auraslides/" aria-label="Open AuraSlides">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="4" width="18" height="12" rx="2"/>
+                                            <path d="M8 20h8"/><path d="M12 16v4"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Create</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>AuraSlides</h3>
+                                    <p>Slide studio for drafting outlines, structuring narratives, and assembling browser presentations.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Open Studio</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 9. Math Duel -->
+                        <article class="card math" data-category="Play" data-search="maths math duel quick on numbers real-time arithmetic battles clock">
+                            <a class="card-link" href="/maths/" aria-label="Open Math Duel">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M5 9h6"/><path d="M8 6v6"/><path d="M14 15h6"/><path d="M5 19 19 5"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Play</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Math Duel</h3>
+                                    <p>Timed arithmetic drills built to sharpen mental calculation accuracy and reaction speed.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Start Duel</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 10. Soundboard -->
+                        <article class="card sound" data-category="Audio" data-search="soundboard sound effects reaction audio loops pad">
+                            <a class="card-link" href="/soundboard/" aria-label="Open Soundboard">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="4" y="4" width="6" height="6" rx="1"/>
+                                            <rect x="14" y="4" width="6" height="6" rx="1"/>
+                                            <rect x="4" y="14" width="6" height="6" rx="1"/>
+                                            <rect x="14" y="14" width="6" height="6" rx="1"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Audio</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>Soundboard</h3>
+                                    <p>Low-latency audio trigger pad loaded with event cues, atmosphere loops, and stage sound effects.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Play Sounds</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
+                            </a>
+                        </article>
+
+                        <!-- 11. ImagePlayground -->
+                        <article class="card imglab" data-category="Create" data-search="imageplayground draw with words text image bot experimentation playground">
+                            <a class="card-link" href="/imageplayground/" aria-label="Open ImagePlayground">
+                                <div class="card-head">
+                                    <div class="card-icon" aria-hidden="true">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                            <circle cx="9" cy="10" r="1.5"/>
+                                            <path d="m21 16-5-5-6 6-3-3-4 4"/>
+                                        </svg>
+                                    </div>
+                                    <span class="tag">Create</span>
+                                </div>
+                                <div class="card-content">
+                                    <h3>ImagePlayground</h3>
+                                    <p>Prompt experimentation lab for testing text-to-image synthesis models directly in the browser.</p>
+                                </div>
+                                <span class="launch">
+                                    <span>Try Playground</span>
+                                    <span class="launch-icon" aria-hidden="true">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                                    </span>
+                                </span>
                             </a>
                         </article>
 
                     </div>
 
                     <div class="empty" id="empty" hidden>
-                        <h3>No small apps found.</h3>
-                        <p>Try another keyword, or reset the filter.</p>
-                        <button id="reset">Show all small apps</button>
+                        <h3>No matching tools</h3>
+                        <p>Try a different keyword or reset the active category filter.</p>
+                        <button id="reset" type="button">Show all apps</button>
                     </div>
                 </section>
 
@@ -1289,51 +1350,54 @@
                 <section class="workbench" id="workbench" aria-labelledby="workbench-title">
                     <div class="section-head">
                         <div>
-                            <h2 id="workbench-title">The Workbench</h2>
-                            <p>Direct launch shortcuts to utilities and creative experiment tools.</p>
+                            <h2 id="workbench-title">Workbench</h2>
+                            <p>Direct links to every utility and creative experiment in the repository.</p>
                         </div>
-                        <span aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                <path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>
-                            </svg>
-                        </span>
                     </div>
                     <div class="tools">
-                        <a class="tool" href="/auraslides/">
-                            <span>AuraSlides<small>AI slide studio</small></span>
-                            <span aria-hidden="true">&nearr;</span>
-                        </a>
-                        <a class="tool" href="/maths/">
-                            <span>Math Duel<small>Arithmetic battle</small></span>
-                            <span aria-hidden="true">&nearr;</span>
-                        </a>
-                        <a class="tool" href="/soundboard/">
-                            <span>Soundboard<small>Sounds & loops</small></span>
-                            <span aria-hidden="true">&nearr;</span>
-                        </a>
-                        <a class="tool" href="/stablevolume/">
-                            <span>Stable Volume<small>Sound leveler</small></span>
-                            <span aria-hidden="true">&nearr;</span>
-                        </a>
-                        <a class="tool" href="/imageplayground/">
-                            <span>ImagePlayground<small>Text & prompt lab</small></span>
-                            <span aria-hidden="true">&nearr;</span>
-                        </a>
                         <a class="tool" href="/drop/">
                             <span>D-Drop<small>Client-side vault</small></span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                         </a>
-                        <a class="tool" href="/dvidya/">
-                            <span>D-Vidya<small>Tutor & flashcards</small></span>
-                            <span aria-hidden="true">&nearr;</span>
+                        <a class="tool" href="/pollytext/">
+                            <span>PollyText<small>Multi-model LLM arena</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a class="tool" href="/worlds/">
+                            <span>Worlds<small>World Labs 3D studio</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a class="tool" href="/Horror-remote/">
+                            <span>Horror Remote<small>Remote SFX trigger</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                         </a>
                         <a class="tool" href="/horror-sync/">
                             <span>Horror Sync<small>Audio controller</small></span>
-                            <span aria-hidden="true">&nearr;</span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                         </a>
-                        <a class="tool" href="/worlds/">
-                            <span>Worlds<small>World Labs 3D AI</small></span>
-                            <span aria-hidden="true">&nearr;</span>
+                        <a class="tool" href="/auraslides/">
+                            <span>AuraSlides<small>Slide studio</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a class="tool" href="/maths/">
+                            <span>Math Duel<small>Arithmetic drills</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a class="tool" href="/soundboard/">
+                            <span>Soundboard<small>Sounds and loops</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a class="tool" href="/stablevolume/">
+                            <span>Stable Volume<small>Sound leveler</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a class="tool" href="/imageplayground/">
+                            <span>ImagePlayground<small>Text and prompt lab</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                        </a>
+                        <a class="tool" href="/dvidya/">
+                            <span>D-Vidya<small>Tutor and flashcards</small></span>
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                         </a>
                     </div>
                 </section>
@@ -1341,8 +1405,11 @@
 
             <!-- Apps Footer -->
             <footer class="apps-footer">
-                <span>D'Verse Apps / Crafted by Dhairya Shah</span>
-                <span class="footer-note">Stay curious. Build things.</span>
+                <span>D’Verse Apps by Dhairya Shah</span>
+                <div class="footer-links">
+                    <a href="/privacy/">Privacy</a>
+                    <a href="https://d-verse.in/">d-verse.in</a>
+                </div>
             </footer>
         </div>
     </div>
@@ -1352,21 +1419,20 @@
     <!-- ========================================================================= -->
     <div id="auth-loading-view" role="status">
         <div class="spinner" aria-hidden="true"></div>
-        <div class="auth-title" id="auth-status-title">Signing in to D'Verse...</div>
+        <div class="auth-title" id="auth-status-title">Signing in to D’Verse…</div>
         <div class="auth-sub" id="auth-status-sub">Connecting securely with ecosystem session</div>
     </div>
 
-    <!-- Background Starfield Generator & D'UI Light Sweep Animation Script -->
+    <!-- Light Sweep & Launchpad Filtering Script -->
     <script>
-
-        // D'UI Kinetic Light Sweep on Mount
         (function initLightSweep() {
-            const wwdcText = document.getElementById('wwdcText');
-            if (!wwdcText) return;
+            const stage = document.getElementById('wwdcText');
+            if (!stage) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-            const duration = 2200;
-            const startPos = 115;
-            const endPos = 82;
+            const duration = 1800;
+            const startPos = 105;
+            const endPos = 72;
             const startTime = performance.now();
 
             function sweep(now) {
@@ -1374,25 +1440,20 @@
                 const rawProgress = Math.min(1, elapsed / duration);
                 const eased = 1 - Math.pow(1 - rawProgress, 3);
                 const pos = startPos + (endPos - startPos) * eased;
-                wwdcText.style.setProperty('--light-pos', pos + '%');
-
-                if (rawProgress < 1) {
-                    requestAnimationFrame(sweep);
-                }
+                stage.style.setProperty('--light-pos', pos + '%');
+                if (rawProgress < 1) requestAnimationFrame(sweep);
             }
 
             requestAnimationFrame(sweep);
 
-            // Subtle mouse reactive tracking across X-axis
             window.addEventListener('mousemove', (e) => {
                 if (document.documentElement.getAttribute('data-view') !== 'coming-soon') return;
                 const ratio = e.clientX / window.innerWidth;
-                const targetPos = 70 + (ratio * 24); // smooth 70% to 94% range
-                wwdcText.style.setProperty('--light-pos', targetPos + '%');
+                const targetPos = 55 + (ratio * 30);
+                stage.style.setProperty('--light-pos', targetPos + '%');
             }, { passive: true });
         })();
 
-        // Search & Filter Interactions for Apps Launchpad
         (function initAppFiltering() {
             let activeFilter = 'All';
             const cards = [...document.querySelectorAll('.card')];
@@ -1415,7 +1476,7 @@
                     if (isVisible) visibleCount++;
                 });
 
-                resultCount.textContent = String(visibleCount).padStart(2, '0') + ' APPS';
+                resultCount.textContent = visibleCount === 1 ? '1 app' : visibleCount + ' apps';
                 emptyState.hidden = (visibleCount !== 0);
             }
 
@@ -1543,7 +1604,6 @@
             const hasAuthHash = window.location.hash && (window.location.hash.includes('access_token=') || window.location.hash.includes('dverse_session='));
             const hasAuthCode = params.has('code');
 
-            // 1. Initial Request from D'Ai, D'Tunes, or other app
             if (returnToParam) {
                 const validReturn = safeReturnUrl(returnToParam);
                 if (validReturn) {
@@ -1553,7 +1613,7 @@
                     setCookie('dverse_auth_return_to', validReturn);
                 }
                 const appName = getAppName(validReturn);
-                showAuthLoading('Redirecting to Google Sign-In...', 'Connecting securely with ' + appName);
+                showAuthLoading('Redirecting to Google Sign-In…', 'Connecting securely with ' + appName);
 
                 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
                 const redirectUri = window.location.origin + window.location.pathname;
@@ -1573,7 +1633,6 @@
                 return;
             }
 
-            // 2. Returning from Google / Supabase callback with tokens
             if (hasAuthHash || hasAuthCode) {
                 const savedReturnTo = safeReturnUrl(sessionStorage.getItem(RETURN_TO_KEY)) ||
                                       safeReturnUrl(getCookie(RETURN_TO_KEY)) ||
@@ -1587,7 +1646,7 @@
                 clearCookie('dverse_auth_return_to');
 
                 const appName = getAppName(savedReturnTo);
-                showAuthLoading('Authenticating...', 'Passing credentials back to ' + appName);
+                showAuthLoading('Authenticating…', 'Passing credentials back to ' + appName);
                 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
                 let session = null;
@@ -1614,7 +1673,7 @@
                     } catch (_) {}
                 }
 
-                const isPortalRoot = savedReturnTo === 'https://d-verse.in/' || 
+                const isPortalRoot = savedReturnTo === 'https://d-verse.in/' ||
                                      savedReturnTo === (window.location.origin + window.location.pathname);
                 if (isPortalRoot) {
                     if (session) {
@@ -1647,7 +1706,6 @@
             }
         }
 
-        // Run auth detection on page load
         const authParams = new URLSearchParams(location.search);
         if (authParams.has('dverse_return_to') || authParams.has('code') || /access_token=|dverse_session=/.test(location.hash)) {
             const authClient = document.createElement('script');
