@@ -2,118 +2,161 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Peer-to-peer remote horror soundboard and synchronized audio player for two phones." />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0a0000" />
-  <title>Horror Remote • D'Verse</title>
+  <meta name="theme-color" content="#111214" />
+  <title>Horror Remote | D’Verse</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;500;600;700;800&display=swap');
-    :root { color-scheme: dark; }
-    html, body { height: 100%; }
+    /* Hallmark · v2.0.0 · genre: modern-minimal · theme: dverse-editorial-studio · scope: app · redesign: full */
+    /* Hallmark · critique: obsidian darkroom remote controller with single crimson signal accent; zero Inter/Creepster, zero emojis, zero neon glows; 100% PeerJS & audio preserved */
+    :root {
+      color-scheme: dark;
+      --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+      --dv-bg: #111214;
+      --dv-surface: #181a1e;
+      --dv-elevated: #202329;
+      --dv-input: #141619;
+      --dv-border: #2a2d35;
+      --dv-border-strong: #3d424e;
+      --dv-ink: #f0ede6;
+      --dv-muted: #9b9ea6;
+      --dv-accent: #b82929;
+      --dv-accent-hover: #cd3737;
+      --dv-accent-ink: #f5f0ee;
+      --dv-accent-tint: rgba(184, 41, 41, 0.16);
+      --dv-ok: #46b882;
+      --dv-warn: #dfa13d;
+      --dv-ease: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    html {
+      height: 100%;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background: radial-gradient(ellipse at center, #1a0505 0%, #050000 70%);
-      color: #e8e0d0;
+      font-family: var(--font-sans);
+      background-color: var(--dv-bg);
+      color: var(--dv-ink);
       min-height: 100dvh;
-      overflow-x: hidden;
+      overflow-x: clip;
       overscroll-behavior: none;
       -webkit-tap-highlight-color: transparent;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
-    .font-horror { font-family: 'Creepster', cursive; letter-spacing: 0.03em; }
-    .glass {
-      background: rgba(20, 5, 5, 0.65);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(180, 40, 40, 0.25);
-    }
-    .pad {
-      width: 104px; height: 104px;
-      border-radius: 18px;
-      background: rgba(40, 8, 8, 0.7);
-      border: 1px solid rgba(200, 50, 50, 0.35);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
-      user-select: none;
-      position: relative;
-      overflow: hidden;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .pad:active, .pad.playing {
-      transform: scale(0.94);
-      box-shadow: 0 0 28px rgba(220, 30, 30, 0.55);
-      border-color: #ef4444;
-    }
-    .pad .icon { font-size: 26px; margin-bottom: 4px; }
-    .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-    .status-dot.connected { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
-    .status-dot.waiting { background: #eab308; animation: pulse 1.4s infinite; }
-    .status-dot.offline { background: #ef4444; }
-    .status-dot.connecting { background: #38bdf8; animation: pulse 0.9s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
-    .btn-horror {
-      background: linear-gradient(135deg, #7f1d1d, #450a0a);
-      border: 1px solid #b91c1c;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-    .btn-horror:active:not(:disabled) { transform: scale(0.97); }
-    .btn-horror:disabled { opacity: 0.4; }
-    input, button { outline: none; }
-    .hide { display: none !important; }
-    #player-screen, #controller-screen { min-height: 100dvh; }
-    .pin-btn { opacity: 0.45; transition: opacity 0.15s ease, transform 0.15s ease; }
-    .pin-btn.pinned { opacity: 1; color: #fbbf24; }
-    .pin-btn:active { transform: scale(0.85); }
 
-    .screen-enter { animation: screenIn 0.32s cubic-bezier(.2,.9,.3,1) both; }
-    @keyframes screenIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .font-horror {
+      font-family: var(--font-display);
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      text-wrap: balance;
+    }
+
+    .glass {
+      background-color: var(--dv-surface);
+      border: 1px solid var(--dv-border);
+      color: var(--dv-ink);
+    }
+
+    .btn-horror {
+      background-color: var(--dv-accent);
+      border: 1px solid var(--dv-accent);
+      color: var(--dv-accent-ink);
+      min-height: 44px;
+      transition: transform 150ms var(--dv-ease), background-color 150ms var(--dv-ease), border-color 150ms var(--dv-ease);
+    }
+
+    .btn-horror:active:not(:disabled) { transform: scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--dv-accent-hover);
+      outline-offset: 2px;
+    }
+
+    .pad-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 12px;
+      background-color: var(--dv-elevated);
+      border: 1px solid var(--dv-border-strong);
+      color: var(--dv-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 140ms var(--dv-ease), border-color 140ms var(--dv-ease), background-color 140ms var(--dv-ease);
+    }
+    .pad-btn:active { transform: scale(0.96); border-color: var(--dv-accent); background-color: var(--dv-accent-tint); }
+    .pad-btn.playing { border-color: var(--dv-accent-hover); background-color: var(--dv-accent-tint); }
+
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .status-dot.online { background-color: var(--dv-ok); }
+    .status-dot.waiting { background-color: var(--dv-warn); }
+    .status-dot.offline { background-color: var(--dv-accent); }
+
+    .hide { display: none !important; }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%) translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      background-color: var(--dv-ink);
+      color: var(--dv-bg);
+      padding: 0.65rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      z-index: 60;
+      transition: opacity 160ms var(--dv-ease), transform 160ms var(--dv-ease);
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .spin {
-      width: 16px; height: 16px; border-radius: 50%;
-      border: 2px solid rgba(255,255,255,0.25); border-top-color: #ef4444;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--dv-border-strong);
+      border-top-color: var(--dv-accent-hover);
+      border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    input[type=range] {
-      -webkit-appearance: none; appearance: none;
-      height: 4px; border-radius: 999px;
-      background: rgba(255,255,255,0.14);
-      touch-action: none;
-    }
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none;
-      width: 16px; height: 16px; border-radius: 50%;
-      background: #ef4444; box-shadow: 0 0 8px rgba(239,68,68,0.75);
-      cursor: pointer; margin-top: -6px;
-      border: 2px solid #1a0505;
-    }
-    input[type=range]::-moz-range-thumb {
-      width: 16px; height: 16px; border-radius: 50%;
-      background: #ef4444; border: 2px solid #1a0505;
-      box-shadow: 0 0 8px rgba(239,68,68,0.75); cursor: pointer;
-    }
-    input[type=range]::-moz-range-track { height: 4px; border-radius: 999px; background: rgba(255,255,255,0.14); }
-    input[type=range]:disabled::-webkit-slider-thumb { background: #6b7280; box-shadow: none; }
-    input[type=range]:disabled::-moz-range-thumb { background: #6b7280; box-shadow: none; }
+    input[type="range"] { accent-color: var(--dv-accent-hover); min-height: 36px; }
+    .btn-inline-spin { display: inline-flex; align-items: center; gap: 8px; }
 
-    #toast {
-      position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 60;
-      transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
-      background: #f5f0ea; color: #1a0505; font-weight: 700; font-size: 12.5px;
-      padding: 11px 18px; border-radius: 999px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      transition: opacity 0.2s ease, transform 0.2s ease; max-width: 88vw; text-align: center;
+    @media (hover: hover) {
+      .btn-horror:hover:not(:disabled) { background-color: var(--dv-accent-hover); border-color: var(--dv-accent-hover); }
+      .pad-btn:hover { border-color: var(--dv-accent); }
     }
-    #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    .btn-inline-spin { display:inline-flex; align-items:center; gap:6px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body class="flex flex-col">
@@ -121,15 +164,15 @@
   <!-- MODE SELECT -->
   <div id="mode-select" class="flex-1 flex flex-col items-center justify-center p-6 gap-8 screen-enter">
     <div class="text-center">
-      <h1 class="font-horror text-5xl text-red-500 tracking-wider mb-2 drop-shadow-[0_0_18px_rgba(239,68,68,0.35)]">HORROR REMOTE</h1>
-      <p class="text-neutral-400 text-sm tracking-widest uppercase">D'Verse • Two-phone soundboard</p>
+      <h1 class="font-horror text-5xl text-red-500 tracking-wider mb-2 ">Horror Remote</h1>
+      <p class="text-neutral-400 text-sm font-medium">Two-phone remote soundboard</p>
     </div>
     <div class="flex flex-col gap-4 w-full max-w-xs">
       <button onclick="startAs('player')" class="btn-horror rounded-2xl py-5 px-6 text-lg font-bold tracking-wide shadow-lg shadow-red-900/40 active:scale-[0.97]">
-        🎧 PLAYER<br><span class="text-xs font-normal opacity-70">This phone plays the sounds</span>
+        Player<br><span class="text-xs font-normal opacity-70">This phone plays the sounds</span>
       </button>
       <button onclick="startAs('controller')" class="btn-horror rounded-2xl py-5 px-6 text-lg font-bold tracking-wide shadow-lg shadow-red-900/40 active:scale-[0.97]">
-        🕹️ CONTROLLER<br><span class="text-xs font-normal opacity-70">This phone controls the other</span>
+        Controller<br><span class="text-xs font-normal opacity-70">This phone controls the other</span>
       </button>
     </div>
     <p class="text-neutral-600 text-xs text-center max-w-xs">
@@ -143,7 +186,7 @@
       <div class="flex items-center gap-3 min-w-0">
         <div id="p-status-dot" class="status-dot waiting"></div>
         <div class="min-w-0">
-          <div class="text-xs text-neutral-400 uppercase tracking-widest">Player Mode</div>
+          <div class="text-xs text-neutral-400 font-semibold">Player Mode</div>
           <div id="p-status-text" class="text-sm font-semibold truncate">Waiting for controller…</div>
         </div>
       </div>
@@ -151,7 +194,7 @@
     </header>
 
     <div class="glass rounded-2xl p-6 flex flex-col items-center gap-3">
-      <div class="font-horror text-5xl text-red-600/80">🎧</div>
+      <div class="font-horror text-5xl text-red-600/80">Audio</div>
       <div class="text-center">
         <div class="text-neutral-400 text-xs mb-1">Share this room code</div>
         <div id="room-code" class="font-horror text-4xl tracking-[0.3em] text-red-400 select-all">······</div>
@@ -159,13 +202,13 @@
       <p class="text-neutral-500 text-xs text-center max-w-xs">
         Keep this screen open. Sounds play only here.
       </p>
-      <div id="sfx-flash" class="text-xs text-red-300/80 font-medium h-4 transition-opacity duration-300 opacity-0">—</div>
+      <div id="sfx-flash" class="text-xs text-red-300/80 font-medium h-4 transition-opacity duration-300 opacity-0">Ready</div>
     </div>
 
     <!-- Now Playing / local song controls -->
     <div class="glass rounded-2xl p-4 flex flex-col gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 rounded-xl bg-black/40 border border-red-900/40 flex items-center justify-center text-xl shrink-0">🎵</div>
+        <div class="w-12 h-12 rounded-xl bg-black/40 border border-red-900/40 flex items-center justify-center text-xl shrink-0">Track</div>
         <div class="min-w-0 flex-1">
           <div id="song-title" class="text-sm font-semibold truncate">No song loaded</div>
           <div id="song-artist" class="text-xs text-neutral-500 truncate">Songs sent from the controller appear here</div>
@@ -183,18 +226,18 @@
       <div class="flex items-center justify-center">
         <button id="song-playpause" onclick="toggleLocalPlayPause()" disabled
           class="btn-horror rounded-full w-14 h-14 flex items-center justify-center text-2xl">
-          <span id="song-playpause-icon">▶️</span>
+          <span id="song-playpause-icon">Play</span>
         </button>
       </div>
 
       <div class="flex items-center gap-2 pt-2 border-t border-red-950/50">
-        <span class="text-sm">🔊</span>
+        <span class="text-sm">Vol</span>
         <input id="volume-slider" type="range" min="0" max="100" value="90" step="1"
           class="flex-1" oninput="onVolumeInput(this.value)" />
         <span id="volume-val" class="text-[10px] text-neutral-500 w-9 text-right tabular-nums">90%</span>
       </div>
       <div class="text-[10px] text-neutral-600 text-center leading-tight">
-        This controls the song volume on this phone — the hardware volume buttons work too.
+        This controls the song volume on this phone. The hardware volume buttons work too.
       </div>
     </div>
 
@@ -214,7 +257,7 @@
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <input id="join-code" type="text" maxlength="6" placeholder="Room code"
-          class="bg-black/40 border border-red-900/50 rounded-lg px-3 py-1.5 text-sm w-24 tracking-widest text-center uppercase"
+          class="bg-black/40 border border-red-900/50 rounded-lg px-3 py-1.5 text-sm w-24 text-center"
           oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter') connectToRoom()" />
         <button id="join-btn" onclick="connectToRoom()" class="btn-horror rounded-lg px-3 py-1.5 text-xs font-bold min-w-[64px] flex items-center justify-center gap-1.5">
           <span id="join-btn-label">JOIN</span>
@@ -225,16 +268,16 @@
     <div id="controller-now-playing" class="hide text-xs text-center text-red-300/90 -mb-1"></div>
 
     <div class="glass rounded-2xl p-4">
-      <div class="text-xs text-neutral-500 uppercase tracking-widest mb-3">Horror Pads</div>
+      <div class="text-xs text-neutral-500 font-semibold mb-3">Horror Pads</div>
       <div id="pad-grid" class="flex flex-wrap justify-center gap-3"></div>
     </div>
 
     <div class="glass rounded-2xl p-4">
       <div class="flex items-center justify-between mb-2">
-        <div class="text-xs text-neutral-500 uppercase tracking-widest">D'Tunes</div>
+        <div class="text-xs text-neutral-500 font-semibold">D’Tunes</div>
         <button onclick="preloadPinnedOnPlayer()" id="preload-btn"
           class="btn-horror rounded-lg px-3 py-1 text-xs font-bold disabled:opacity-40" disabled>
-          Preload Pinned → Player
+          Preload pinned
         </button>
       </div>
       <div class="flex gap-2 mb-3">
@@ -245,14 +288,14 @@
       </div>
       <div id="saavn-results" class="max-h-48 overflow-y-auto space-y-1 text-sm"></div>
       <div id="pinned-section" class="mt-3 pt-3 border-t border-red-950/60 hide">
-        <div class="text-xs text-neutral-500 uppercase tracking-widest mb-2">Pinned</div>
+        <div class="text-xs text-neutral-500 font-semibold mb-2">Pinned</div>
         <div id="pinned-list" class="space-y-1 text-sm"></div>
       </div>
     </div>
 
     <div class="flex gap-2">
       <button onclick="sendCmd({type:'stop'})" class="flex-1 bg-red-950/80 border border-red-700 rounded-xl py-3 text-sm font-bold text-red-300 active:scale-[0.98] transition-transform">
-        🛑 STOP ALL
+        Stop all audio
       </button>
       <button onclick="exitApp()" class="px-4 text-neutral-500 text-xs">Exit</button>
     </div>

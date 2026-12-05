@@ -2,38 +2,91 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="description" content="Lightweight peer-to-peer horror soundboard controller for two phones."/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
-<meta name="theme-color" content="#0a0000"/>
-<title>Horror Remote • D'Verse</title>
+<meta name="theme-color" content="#111214"/>
+<title>Horror Remote | D’Verse</title>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,sans-serif;background:#0a0000;color:#e8e0d0;min-height:100dvh;padding:12px;-webkit-tap-highlight-color:transparent}
-h1{font-size:1.8rem;color:#ef4444;text-align:center;margin-bottom:4px}
-.sub{text-align:center;color:#888;font-size:0.75rem;margin-bottom:16px}
-.btn{display:block;width:100%;max-width:320px;margin:8px auto;padding:14px;border:1px solid #b91c1c;border-radius:12px;background:linear-gradient(135deg,#7f1d1d,#450a0a);color:#fff;font-size:1rem;font-weight:700;cursor:pointer}
-.btn:active{transform:scale(0.97)}.btn:disabled{opacity:0.4}
-.btn.small{padding:8px 12px;font-size:0.8rem;display:inline-block;width:auto;margin:3px}
-.glass{background:rgba(30,8,8,0.8);border:1px solid rgba(180,40,40,0.35);border-radius:12px;padding:12px;margin:8px 0}
-.hide{display:none!important}
-.pads{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.pad{width:96px;height:96px;border-radius:12px;background:rgba(50,12,12,0.9);border:1px solid rgba(200,50,50,0.45);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.7rem;cursor:pointer;user-select:none}
-.pad:active{transform:scale(0.92);box-shadow:0 0 18px rgba(220,30,30,0.55)}
-.pad .icon{font-size:1.5rem;margin-bottom:2px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.dot.ok{background:#22c55e;box-shadow:0 0 6px #22c55e}.dot.wait{background:#eab308}.dot.err{background:#ef4444}
-input[type=text],input[type=search]{background:#111;border:1px solid #555;color:#eee;padding:10px;border-radius:8px;width:100%;font-size:1rem}
-#log,#clog,#boot-log{font-size:0.68rem;color:#999;max-height:90px;overflow-y:auto;white-space:pre-wrap;line-height:1.35}
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: dverse-editorial-studio · scope: app · redesign: full */
+/* Hallmark · critique: lightweight obsidian darkroom remote with single crimson signal accent; 44px targets, focus-visible, reduced-motion */
+:root {
+  color-scheme: dark;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --bg: #111214;
+  --surface: #181a1e;
+  --elevated: #202329;
+  --input: #141619;
+  --border: #2a2d35;
+  --border-strong: #3d424e;
+  --ink: #f0ede6;
+  --muted: #9b9ea6;
+  --accent: #b82929;
+  --accent-hover: #cd3737;
+  --accent-ink: #f5f0ee;
+  --ok: #46b882;
+  --warn: #dfa13d;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  padding: 1rem;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+h1 { font-family: var(--font-display); font-size: 1.75rem; color: var(--ink); text-align: center; margin-bottom: 0.25rem; text-wrap: balance; }
+.sub { text-align: center; color: var(--muted); font-size: 0.875rem; margin-bottom: 1rem; }
+.btn {
+  display: block; width: 100%; max-width: 340px; min-height: 46px; margin: 0.5rem auto; padding: 0.85rem 1rem;
+  border: 1px solid var(--accent); border-radius: 8px; background-color: var(--accent); color: var(--accent-ink);
+  font-size: 1rem; font-weight: 600; cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn.small { min-height: 44px; padding: 0.5rem 0.875rem; font-size: 0.875rem; display: inline-flex; align-items: center; width: auto; margin: 0.25rem; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent-hover); outline-offset: 2px; }
+.glass { background-color: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 12px; padding: 0.875rem; margin: 0.625rem 0; }
+.hide { display: none !important; }
+.pads { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.pad {
+  width: 96px; height: 96px; border-radius: 10px; background-color: var(--elevated); border: 1px solid var(--border-strong); color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.8125rem; cursor: pointer; user-select: none;
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1), border-color 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+.pad:active { transform: scale(0.96); border-color: var(--accent); }
+.pad .icon { font-size: 1.25rem; margin-bottom: 2px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.dot.ok { background-color: var(--ok); }
+.dot.wait { background-color: var(--warn); }
+.dot.err { background-color: var(--accent); }
+input[type=text], input[type=search] {
+  background-color: var(--input); border: 1px solid var(--border-strong); color: var(--ink);
+  padding: 0.625rem 0.75rem; border-radius: 8px; width: 100%; min-height: 44px; font-size: 1rem;
+}
+#log, #clog, #boot-log { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); max-height: 96px; overflow-y: auto; white-space: pre-wrap; line-height: 1.4; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
 <div id="mode-select">
   <h1>HORROR REMOTE</h1>
   <div class="sub">D'Verse • Two-phone soundboard</div>
-  <button class="btn" onclick="startAs('player')">🎧 PLAYER<br><small style="opacity:.7;font-weight:400">This phone plays the sounds</small></button>
-  <button class="btn" onclick="startAs('controller')">🕹️ CONTROLLER<br><small style="opacity:.7;font-weight:400">This phone controls the other</small></button>
+  <button class="btn" onclick="startAs('player')">Player<br><small style="opacity:.7;font-weight:400">This phone plays the sounds</small></button>
+  <button class="btn" onclick="startAs('controller')">Controller<br><small style="opacity:.7;font-weight:400">This phone controls the other</small></button>
   <div id="boot-log" class="glass" style="max-width:320px;margin:16px auto"></div>
 </div>
 
@@ -43,19 +96,19 @@ input[type=text],input[type=search]{background:#111;border:1px solid #555;color:
     <button class="btn small" onclick="location.reload()">Exit</button>
   </div>
   <div id="unlock-gate" class="glass" style="text-align:center;padding:24px">
-    <div style="font-size:2.2rem;margin-bottom:10px">🔓</div>
+    <div style="font-size:2.2rem;margin-bottom:10px">Ready</div>
     <button class="btn" onclick="unlockAudio()">TAP TO ENABLE AUDIO</button>
-    <p style="font-size:0.72rem;color:#888;margin-top:10px">Must do this first on Player (especially iPhone)</p>
+    <p style="font-size:0.72rem;color:var(--muted);margin-top:10px">Must do this first on Player (especially iPhone)</p>
   </div>
   <div id="player-main" class="hide">
     <div class="glass" style="text-align:center">
-      <div style="color:#888;font-size:0.72rem">Share this code with Controller</div>
-      <div id="room-code" style="font-size:2.4rem;letter-spacing:0.28em;color:#f87171;margin:10px 0;user-select:all;font-weight:700">······</div>
+      <div style="color:var(--muted);font-size:0.72rem">Share this code with Controller</div>
+      <div id="room-code" style="font-size:2.4rem;letter-spacing:0.28em;color:var(--accent-hover);margin:10px 0;user-select:all;font-weight:700">······</div>
       <button class="btn small" onclick="testLocalSFX()">Test SFX</button>
     </div>
     <div class="glass" style="text-align:center">
-      <div style="color:#888;font-size:0.68rem">Now Playing</div>
-      <div id="now-playing" style="color:#fca5a5;margin-top:4px">— silent —</div>
+      <div style="color:var(--muted);font-size:0.68rem">Now Playing</div>
+      <div id="now-playing" style="color:var(--accent-ink);margin-top:4px">: silent :</div>
     </div>
   </div>
   <div id="log" class="glass"></div>
@@ -69,36 +122,36 @@ input[type=text],input[type=search]{background:#111;border:1px solid #555;color:
     <button class="btn small" onclick="location.reload()">Exit</button>
   </div>
   <div class="glass">
-    <div style="font-size:0.68rem;color:#888;margin-bottom:6px">Horror Pads (work after connect)</div>
+    <div style="font-size:0.68rem;color:var(--muted);margin-bottom:6px">Horror Pads (work after connect)</div>
     <div id="pad-grid" class="pads"></div>
   </div>
   <div id="transport" class="glass hide">
-    <div id="c-now-title" style="color:#fca5a5;margin-bottom:6px;font-size:0.9rem">—</div>
+    <div id="c-now-title" style="color:var(--accent-ink);margin-bottom:6px;font-size:0.9rem">:</div>
     <div style="display:flex;align-items:center;gap:6px;font-size:0.72rem">
       <span id="c-time-cur">0:00</span>
-      <input id="seek-bar" type="range" min="0" max="1000" value="0" style="flex:1;accent-color:#ef4444" onchange="sendCmd({type:'seek',ratio:Number(this.value)/1000})"/>
+      <input id="seek-bar" type="range" min="0" max="1000" value="0" style="flex:1;accent-color:var(--accent)" onchange="sendCmd({type:'seek',ratio:Number(this.value)/1000})"/>
       <span id="c-time-dur">0:00</span>
     </div>
     <div style="display:flex;gap:6px;margin-top:8px">
-      <button class="btn small" style="flex:1" onclick="sendCmd({type:'pause'})">⏸</button>
-      <button class="btn small" style="flex:1" onclick="sendCmd({type:'resume'})">▶</button>
-      <button class="btn small" style="flex:1" onclick="sendCmd({type:'stop'})">⏹</button>
+      <button class="btn small" style="flex:1" onclick="sendCmd({type:'pause'})">Pause</button>
+      <button class="btn small" style="flex:1" onclick="sendCmd({type:'resume'})">Play</button>
+      <button class="btn small" style="flex:1" onclick="sendCmd({type:'stop'})">Stop</button>
     </div>
   </div>
   <div class="glass">
-    <div style="font-size:0.68rem;color:#888;margin-bottom:6px">D'Tunes</div>
+    <div style="font-size:0.68rem;color:var(--muted);margin-bottom:6px">D'Tunes</div>
     <div style="display:flex;gap:6px;margin-bottom:6px">
       <input id="saavn-query" type="search" placeholder="Search…" onkeydown="if(event.key==='Enter')searchSaavn()"/>
       <button class="btn small" onclick="searchSaavn()">Go</button>
     </div>
     <div id="saavn-results" style="font-size:0.82rem;max-height:130px;overflow-y:auto"></div>
-    <div id="pinned-section" class="hide" style="margin-top:8px;border-top:1px solid #333;padding-top:6px">
-      <div style="font-size:0.68rem;color:#888">Pinned</div>
+    <div id="pinned-section" class="hide" style="margin-top:8px;border-top:1px solid var(--border);padding-top:6px">
+      <div style="font-size:0.68rem;color:var(--muted)">Pinned</div>
       <div id="pinned-list" style="font-size:0.82rem"></div>
       <button class="btn small" id="preload-btn" disabled onclick="preloadPinnedOnPlayer()">Preload → Player</button>
     </div>
   </div>
-  <button class="btn" style="background:#3f0a0a" onclick="sendCmd({type:'stop'})">🛑 STOP ALL</button>
+  <button class="btn" style="background:var(--surface)" onclick="sendCmd({type:'stop'})">Stop all audio</button>
   <div id="clog" class="glass"></div>
 </div>
 
@@ -633,7 +686,7 @@ function renderPinned() {
   if (!pinnedSongs.length) { section.classList.add('hide'); return; }
   section.classList.remove('hide');
   list.innerHTML = pinnedSongs.map(s =>
-    '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #333">' +
+    '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--border)">' +
     '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">' + s.title + '</span>' +
     '<button class="btn small" onclick="playPinned(\'' + s.id + '\')">Play</button></div>'
   ).join('');
@@ -666,9 +719,9 @@ async function searchSaavn() {
       }
       const id = r.id || url;
       const artists = ((r.artists?.primary || []).map(a => a.name).join(', ') || '').replace(/'/g, "\\'");
-      return '<div style="display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #333">' +
+      return '<div style="display:flex;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid var(--border)">' +
         '<div style="overflow:hidden;flex:1"><div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (r.name || '?') + '</div>' +
-        '<div style="font-size:0.68rem;color:#888">' + artists + '</div></div>' +
+        '<div style="font-size:0.68rem;color:var(--muted)">' + artists + '</div></div>' +
         '<button class="btn small" ' + (url ? '' : 'disabled') + ' onclick="playFromSearch(\'' + id + '\',\'' + url + '\',\'' + title + '\')">Play</button>' +
         '<button class="btn small" onclick="togglePinFromSearch(\'' + id + '\',\'' + url + '\',\'' + title + '\',\'' + artists + '\')">★</button></div>';
     }).join('');

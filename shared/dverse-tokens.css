@@ -1,0 +1,104 @@
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: dverse-editorial-studio · scope: site · redesign: full */
+/* Hallmark · critique: calibrated paper-and-obsidian token layer; single signal-rust accent; zero pure black/white, zero purple-blue gradients, zero transition:all */
+
+:root {
+  /* Typography */
+  --dv-font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --dv-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+  --dv-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Light Editorial Palette (Launchpad & Docs) */
+  --dv-bg: #f4f1ea;
+  --dv-surface: #faf8f3;
+  --dv-surface-recessed: #ebe7dc;
+  --dv-ink: #1c1e19;
+  --dv-ink-muted: #575a4f;
+  --dv-ink-subtle: #6f7366;
+  --dv-border: #d6d2c4;
+  --dv-border-strong: #b5b0a0;
+  --dv-accent: #b8441e;
+  --dv-accent-hover: #9c3716;
+  --dv-accent-ink: #faf8f3;
+  --dv-accent-tint: rgba(184, 68, 30, 0.10);
+  --dv-focus: #b8441e;
+
+  /* Dark Studio Palette (Apex, D-Drop, PollyText, Worlds) */
+  --dv-dark-bg: #111214;
+  --dv-dark-surface: #181a1e;
+  --dv-dark-elevated: #202329;
+  --dv-dark-input: #141619;
+  --dv-dark-ink: #f0ede6;
+  --dv-dark-ink-muted: #9b9ea6;
+  --dv-dark-ink-subtle: #787c86;
+  --dv-dark-border: #2a2d35;
+  --dv-dark-border-strong: #3d424e;
+  --dv-dark-accent: #d96338;
+  --dv-dark-accent-hover: #e3774f;
+  --dv-dark-accent-ink: #111214;
+  --dv-dark-accent-tint: rgba(217, 99, 56, 0.14);
+  --dv-dark-focus: #e3774f;
+
+  /* Horror Darkroom Variant */
+  --dv-horror-accent: #cf3a3a;
+  --dv-horror-accent-hover: #df4d4d;
+  --dv-horror-accent-ink: #f5f0ee;
+  --dv-horror-accent-tint: rgba(207, 58, 58, 0.16);
+
+  /* Semantic Status (paired with icons/labels) */
+  --dv-success: #2d8a5e;
+  --dv-success-dark: #46b882;
+  --dv-success-tint: rgba(70, 184, 130, 0.14);
+  --dv-warning: #b87a1c;
+  --dv-warning-dark: #dfa13d;
+  --dv-warning-tint: rgba(223, 161, 61, 0.14);
+  --dv-danger: #b83232;
+  --dv-danger-dark: #e05a5a;
+  --dv-danger-tint: rgba(224, 90, 90, 0.14);
+
+  /* Spacing, Radii, Motion */
+  --dv-radius-sm: 6px;
+  --dv-radius-md: 12px;
+  --dv-radius-lg: 16px;
+  --dv-radius-pill: 999px;
+  --dv-shadow-subtle: 0 1px 2px rgba(28, 30, 25, 0.06);
+  --dv-shadow-dark: 0 8px 24px rgba(10, 11, 13, 0.32);
+  --dv-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dv-dur-fast: 140ms;
+  --dv-dur-med: 220ms;
+  --dv-touch-min: 44px;
+  --dv-container-max: 1200px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dv-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

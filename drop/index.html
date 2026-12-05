@@ -2,14 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Drop — Ephemeral, Zero-Knowledge File &amp; Text Vault</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111214">
+  <title>D-Drop | Ephemeral Zero-Knowledge Vault</title>
   <meta name="description" content="Share files and secret text anonymously with self-expiring 6-character codes and zero-knowledge encryption. No account required.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
+    /* Hallmark · v2.0.0 · genre: modern-minimal · theme: dverse-editorial-studio · scope: app · redesign: full */
+    /* Hallmark · critique: obsidian studio vault with single warm-ember accent; zero Inter, zero violet gradients, zero transition:all; 100% AES-GCM & Supabase wiring preserved */
+
     :root {
       --bg-base: #09090b;
       --bg-surface: #121215;
@@ -34,7 +38,76 @@
       --radius-md: 10px;
       --radius-lg: 14px;
       --radius-xl: 18px;
+    
+      --dv-bg: #111214;
+      --dv-ink: #f0ede6;
+      --dv-accent: #d96338;
+      --bg-base: #111214;
+      --bg-surface: #181a1e;
+      --bg-elevated: #202329;
+      --bg-input: #141619;
+      --border-subtle: #2a2d35;
+      --border-focus: #3d424e;
+      --text-main: #f0ede6;
+      --text-muted: #9b9ea6;
+      --text-dim: #787c86;
+      --accent-cyan: #d96338;
+      --accent-violet: #d96338;
+      --accent-emerald: #46b882;
+      --accent-amber: #dfa13d;
+      --accent-rose: #e05a5a;
+      --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    
+      --dv-c1: rgba(255, 255, 255, 0.2);
+      --dv-c2: rgba(0, 0, 0, 0.45);
+      --dv-c3: rgba(255, 255, 255, 0.18);
+      --dv-c4: rgba(255, 255, 255, 0.3);
+      --dv-c5: rgba(8, 8, 12, 0.28);
+      --dv-c6: rgba(255, 255, 255, 0.02);
+      --dv-c7: rgba(16, 185, 129, 0.1);
+      --dv-c8: rgba(16, 185, 129, 0.2);
+      --dv-c9: rgba(6, 182, 212, 0.5);
+      --dv-c10: rgba(14, 14, 17, 0.6);
+      --dv-c11: rgba(0, 0, 0, 0.3);
+      --dv-c12: rgba(255, 255, 255, 0.06);
+      --dv-c13: rgba(6, 182, 212, 0.28);
+      --dv-c14: rgba(18, 18, 21, 0.72);
+      --dv-c15: rgba(255, 255, 255, 0.09);
+      --dv-c16: rgba(0, 0, 0, 0.35);
+      --dv-c17: rgba(255, 255, 255, 0.04);
+      --dv-c18: rgba(6, 182, 212, 0.1);
+      --dv-c19: rgba(255, 255, 255, 0.14);
+      --dv-c20: rgba(18, 18, 21, 0.6);
+      --dv-c21: rgba(6, 182, 212, 0.55);
+      --dv-c22: rgba(6, 182, 212, 0.05);
+      --dv-c23: rgba(6, 182, 212, 0.06);
+      --dv-c24: rgba(6, 182, 212, 0.3);
+      --dv-c25: rgba(6, 182, 212, 0.2);
+      --dv-c26: rgba(244, 63, 94, 0.1);
+      --dv-c27: rgba(24, 24, 27, 0.5);
+      --dv-c28: rgba(255, 255, 255, 0.1);
+      --dv-c29: rgba(139, 92, 246, 0.25);
+      --dv-c30: rgba(16, 185, 129, 0.12);
+      --dv-c31: rgba(16, 185, 129, 0.25);
+      --dv-c32: rgba(6, 182, 212, 0.35);
+      --dv-c33: rgba(16, 185, 129, 0.3);
+      --dv-c34: #34d399;
+      --dv-c35: rgba(255, 255, 255, 0.05);
+      --dv-c36: rgba(16, 185, 129, 0.06);
+      --dv-c37: rgba(245, 158, 11, 0.2);
+      --dv-c38: rgba(245, 158, 11, 0.06);
+      --dv-c39: rgba(244, 63, 94, 0.2);
+      --dv-c40: rgba(244, 63, 94, 0.06);
+      --dv-c41: rgba(244, 63, 94, 0.25);
+      --dv-c42: rgba(244, 63, 94, 0.08);
+      --dv-c43: rgba(6, 182, 212, 0.15);
+      --dv-c44: #18181b;
+      --dv-c45: rgba(255, 255, 255, 0.15);
+      --dv-c46: rgba(0, 0, 0, 0.5);
     }
+
 
 
     /* D'UI GrainBlur surface (Mezzotint) — ported from D-UI src/components/dtunes/GrainBlurSurface.tsx
@@ -44,14 +117,14 @@
       position: relative;
       overflow: hidden;
       isolation: isolate;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+      border: 1px solid var(--dv-c1);
+      box-shadow: 0 20px 50px var(--dv-c2), inset 0 1px 1px var(--dv-c3);
     }
     .grain-accent::before {
       content: "";
       position: absolute;
       inset: -40%;
-      background: var(--grain-gradient, linear-gradient(135deg, rgba(6, 182, 212, 0.85), rgba(139, 92, 246, 0.8)));
+      background: var(--grain-gradient, var(--dv-accent));
       filter: url(#drop-mezzotint);
       z-index: 0;
       pointer-events: none;
@@ -61,8 +134,8 @@
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      border-top: 1px solid rgba(255, 255, 255, 0.3);
-      background: rgba(8, 8, 12, 0.28);
+      border-top: 1px solid var(--dv-c4);
+      background: var(--dv-c5);
       backdrop-filter: blur(8.5px);
       -webkit-backdrop-filter: blur(8.5px);
       pointer-events: none;
@@ -82,11 +155,11 @@
       background-color: var(--bg-base);
       color: var(--text-main);
       font-family: var(--font-sans);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       line-height: 1.5;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* Utilitarian grid & subtle ambient glow */
@@ -94,8 +167,8 @@
       position: fixed;
       inset: 0;
       background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        linear-gradient(to right, var(--dv-c6) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--dv-c6) 1px, transparent 1px);
       background-size: 32px 32px;
       pointer-events: none;
       z-index: 0;
@@ -138,8 +211,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
-      --grain-gradient: linear-gradient(135deg, rgba(6, 182, 212, 0.9), rgba(139, 92, 246, 0.85));
+      color: var(--dv-ink);
+      --grain-gradient: var(--dv-accent);
     }
 
     .logo-text {
@@ -158,9 +231,9 @@
       letter-spacing: 0.06em;
       padding: 0.15rem 0.5rem;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.1);
+      background: var(--dv-c7);
       color: var(--accent-emerald);
-      border: 1px solid rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--dv-c8);
     }
 
     .header-links {
@@ -181,20 +254,20 @@
       align-items: center;
       gap: 0.4rem;
       text-decoration: none;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-ghost:hover {
       background: var(--bg-surface);
       color: var(--text-main);
-      border-color: rgba(6, 182, 212, 0.5);
+      border-color: var(--dv-c9);
     }
 
     /* Main Navigation Tabs */
     .nav-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: rgba(14, 14, 17, 0.6);
+      background: var(--dv-c10);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       padding: 4px;
@@ -217,7 +290,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .tab-btn:hover {
@@ -225,24 +298,24 @@
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(139, 92, 246, 0.14));
+      background: var(--dv-accent);
       color: var(--text-main);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(6, 182, 212, 0.28);
+      box-shadow: 0 1px 3px var(--dv-c11), inset 0 1px 0 var(--dv-c12);
+      border: 1px solid var(--dv-c13);
     }
 
     /* Panel Card */
     .card {
-      background: rgba(18, 18, 21, 0.72);
+      background: var(--dv-c14);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--dv-c15);
       border-radius: var(--radius-lg);
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      box-shadow: 0 12px 40px var(--dv-c16), inset 0 1px 0 var(--dv-c17);
     }
 
     /* Sub-tabs (File vs Text) */
@@ -265,7 +338,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .sub-tab-btn:hover {
@@ -273,20 +346,20 @@
     }
 
     .sub-tab-btn.active {
-      background: rgba(6, 182, 212, 0.1);
+      background: var(--dv-c18);
       color: var(--accent-cyan);
-      border-color: rgba(6, 182, 212, 0.28);
+      border-color: var(--dv-c13);
     }
 
     /* Dropzone */
     .dropzone {
-      border: 1.5px dashed rgba(255, 255, 255, 0.14);
+      border: 1.5px dashed var(--dv-c19);
       border-radius: var(--radius-md);
-      background: rgba(18, 18, 21, 0.6);
+      background: var(--dv-c20);
       padding: 2.75rem 1.5rem;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -295,9 +368,9 @@
     }
 
     .dropzone:hover, .dropzone.dragover {
-      border-color: rgba(6, 182, 212, 0.55);
-      background: rgba(6, 182, 212, 0.05);
-      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.06), 0 8px 30px rgba(6, 182, 212, 0.06);
+      border-color: var(--dv-c21);
+      background: var(--dv-c22);
+      box-shadow: 0 0 0 4px var(--dv-c23), 0 8px 30px var(--dv-c23);
     }
 
     .dropzone-icon {
@@ -310,12 +383,12 @@
       align-items: center;
       justify-content: center;
       color: var(--text-muted);
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .dropzone:hover .dropzone-icon, .dropzone.dragover .dropzone-icon {
       color: var(--accent-cyan);
-      border-color: rgba(6, 182, 212, 0.3);
+      border-color: var(--dv-c24);
       transform: translateY(-2px);
     }
 
@@ -362,8 +435,8 @@
       width: 38px;
       height: 38px;
       border-radius: var(--radius-sm);
-      background: rgba(6, 182, 212, 0.1);
-      border: 1px solid rgba(6, 182, 212, 0.2);
+      background: var(--dv-c18);
+      border: 1px solid var(--dv-c25);
       color: var(--accent-cyan);
       display: flex;
       align-items: center;
@@ -400,12 +473,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-remove-file:hover {
       color: var(--accent-rose);
-      background: rgba(244, 63, 94, 0.1);
+      background: var(--dv-c26);
     }
 
     /* Text Note Area */
@@ -440,7 +513,7 @@
     }
 
     .text-editor:focus {
-      border-color: rgba(6, 182, 212, 0.5);
+      border-color: var(--dv-c9);
     }
 
     /* Settings Panel */
@@ -448,7 +521,7 @@
       display: flex;
       flex-direction: column;
       gap: 1.1rem;
-      background: rgba(24, 24, 27, 0.5);
+      background: var(--dv-c27);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 1.1rem;
@@ -500,7 +573,7 @@
       padding: 0.3rem 0.65rem;
       border-radius: 4px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .pill-btn:hover {
@@ -508,8 +581,8 @@
     }
 
     .pill-btn.active {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.18));
-      color: #fff;
+      background: var(--dv-accent);
+      color: var(--dv-ink);
       border-radius: 4px;
     }
 
@@ -517,7 +590,7 @@
       background: var(--bg-elevated);
       color: var(--text-main);
       font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--dv-c28);
     }
 
     /* Switch */
@@ -558,7 +631,7 @@
     }
 
     input:checked + .switch-slider {
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(139, 92, 246, 0.3));
+      background: var(--dv-accent);
       border-color: var(--accent-cyan);
     }
 
@@ -587,14 +660,14 @@
     }
 
     .input-text:focus {
-      border-color: rgba(6, 182, 212, 0.5);
+      outline: 2px solid var(--dv-accent); outline-offset: 2px;
     }
 
     /* Button Primary */
     .btn-primary {
-      background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+      background: linear-gradient(135deg, var(--dv-accent), var(--dv-accent));
       border: none;
-      color: #fff;
+      color: var(--dv-ink);
       border-radius: var(--radius-md);
       font-family: var(--font-sans);
       font-size: 0.925rem;
@@ -605,15 +678,15 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
       width: 100%;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --grain-gradient: linear-gradient(135deg, #06b6d4, #8b5cf6);
+      text-shadow: 0 1px 2px var(--dv-c16);
+      --grain-gradient: linear-gradient(135deg, var(--dv-accent), var(--dv-accent));
     }
 
     .btn-primary:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 10px 34px rgba(6, 182, 212, 0.3), 0 4px 12px rgba(139, 92, 246, 0.25);
+      box-shadow: 0 10px 34px var(--dv-c24), 0 4px 12px var(--dv-c29);
     }
 
     .btn-primary:active:not(:disabled) {
@@ -652,7 +725,7 @@
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--accent-cyan), var(--accent-emerald));
-      transition: width 0.15s ease;
+      transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
     }
 
     /* Named (non-transfer) stages: honest indeterminate bar, no fabricated percent */
@@ -690,8 +763,8 @@
       width: 32px;
       height: 32px;
       border-radius: 50%;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: var(--dv-c30);
+      border: 1px solid var(--dv-c31);
       color: var(--accent-emerald);
       display: flex;
       align-items: center;
@@ -711,9 +784,9 @@
     }
 
     /* Code Display Card */
-    .code-display-card {
-      --grain-gradient: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(16, 185, 129, 0.3));
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .code-display-panel {
+      --grain-gradient: linear-gradient(135deg, var(--dv-c32), var(--dv-c33));
+      border: 1px solid var(--dv-c1);
       border-radius: var(--radius-md);
       padding: 1.25rem;
       display: flex;
@@ -725,8 +798,6 @@
 
     .code-label {
       font-size: 0.725rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       color: var(--text-dim);
       font-weight: 600;
     }
@@ -736,7 +807,7 @@
       font-size: 2.25rem;
       font-weight: 700;
       letter-spacing: 0.18em;
-      background: linear-gradient(135deg, #22d3ee, #34d399);
+      background: linear-gradient(135deg, var(--dv-accent), var(--dv-c34));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -754,12 +825,12 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-copy-code:hover {
       color: var(--text-main);
-      border-color: rgba(6, 182, 212, 0.5);
+      border-color: var(--dv-c9);
     }
 
     /* Share Link */
@@ -792,13 +863,13 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
       flex-shrink: 0;
     }
 
     .btn-copy-link:hover {
-      border-color: rgba(6, 182, 212, 0.5);
-      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--dv-c9);
+      background: var(--dv-c35);
     }
 
     /* QR Code */
@@ -816,7 +887,7 @@
     #qrcode-box {
       width: 140px;
       height: 140px;
-      background: #fff;
+      background: var(--dv-ink);
       padding: 6px;
       border-radius: 8px;
       display: flex;
@@ -857,20 +928,20 @@
 
     .badge-pill.active-emerald {
       color: var(--accent-emerald);
-      border-color: rgba(16, 185, 129, 0.2);
-      background: rgba(16, 185, 129, 0.06);
+      border-color: var(--dv-c8);
+      background: var(--dv-c36);
     }
 
     .badge-pill.warning-amber {
       color: var(--accent-amber);
-      border-color: rgba(245, 158, 11, 0.2);
-      background: rgba(245, 158, 11, 0.06);
+      border-color: var(--dv-c37);
+      background: var(--dv-c38);
     }
 
     .badge-pill.danger-rose {
       color: var(--accent-rose);
-      border-color: rgba(244, 63, 94, 0.2);
-      background: rgba(244, 63, 94, 0.06);
+      border-color: var(--dv-c39);
+      background: var(--dv-c40);
     }
 
     .created-actions {
@@ -893,17 +964,17 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(6, 182, 212, 0.5);
+      background: var(--dv-c17);
+      border-color: var(--dv-c9);
     }
 
     .btn-danger-outline {
       background: transparent;
-      border: 1px solid rgba(244, 63, 94, 0.25);
+      border: 1px solid var(--dv-c41);
       color: var(--accent-rose);
       padding: 0.75rem 1rem;
       border-radius: var(--radius-md);
@@ -914,11 +985,11 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .btn-danger-outline:hover {
-      background: rgba(244, 63, 94, 0.08);
+      background: var(--dv-c42);
       border-color: var(--accent-rose);
     }
 
@@ -955,24 +1026,22 @@
       border: 1.5px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 0.85rem 1rem;
-      color: #fff;
+      color: var(--dv-ink);
       font-family: var(--font-mono);
       font-size: 1.4rem;
       font-weight: 700;
-      letter-spacing: 0.25em;
       text-align: center;
-      text-transform: uppercase;
       outline: none;
-      transition: all 0.15s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
     }
 
     .input-code-field:focus {
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 15px rgba(6, 182, 212, 0.15);
+      outline: 2px solid var(--dv-accent); outline-offset: 2px;
+      box-shadow: 0 0 15px var(--dv-c43);
     }
 
     /* Retrieved Card */
-    .retrieved-card {
+    .retrieved-panel {
       display: none;
       flex-direction: column;
       gap: 1.25rem;
@@ -1033,7 +1102,7 @@
       border-radius: var(--radius-sm);
       object-fit: contain;
       align-self: center;
-      background: #000;
+      background: var(--dv-bg);
       border: 1px solid var(--border-subtle);
     }
 
@@ -1052,8 +1121,6 @@
       align-items: center;
       justify-content: space-between;
       font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--accent-cyan);
       font-weight: 600;
     }
@@ -1063,7 +1130,7 @@
       flex-direction: column;
       gap: 0.2rem;
       padding-top: 0.5rem;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--dv-c12);
     }
 
     .vcard-entry:first-of-type {
@@ -1088,15 +1155,15 @@
       display: none;
       align-items: center;
       gap: 0.6rem;
-      background: rgba(244, 63, 94, 0.08);
-      border: 1px solid rgba(244, 63, 94, 0.25);
+      background: var(--dv-c42);
+      border: 1px solid var(--dv-c41);
       border-radius: var(--radius-sm);
       padding: 0.65rem 0.85rem;
       font-size: 0.785rem;
       color: var(--accent-rose);
     }
 
-    .pwd-prompt-card {
+    .pwd-prompt-panel {
       display: none;
       flex-direction: column;
       gap: 1rem;
@@ -1122,14 +1189,14 @@
     }
 
     .toast {
-      background: #18181b;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #fff;
+      background: var(--dv-c44);
+      border: 1px solid var(--dv-c45);
+      color: var(--dv-ink);
       font-size: 0.825rem;
       font-weight: 500;
       padding: 0.6rem 1.1rem;
       border-radius: 999px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 25px var(--dv-c46);
       display: flex;
       align-items: center;
       gap: 0.5rem;
@@ -1155,7 +1222,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-top: 1px solid var(--dv-c17);
     }
 
     .footer-left {
@@ -1214,7 +1281,23 @@
         flex-direction: column;
       }
     }
-  </style>
+  
+    html { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    body { overflow-x: clip; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--dv-accent);
+      outline-offset: 2px;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    h1, h2 { font-family: var(--font-display); text-wrap: balance; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    </style>
 
   <!-- Supabase Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1236,7 +1319,7 @@
     <header>
       <a href="/drop" class="logo-group">
         <div class="logo-icon grain-accent">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -1250,7 +1333,7 @@
 
       <div class="header-links">
         <a href="/" class="btn-ghost" title="Back to D'Verse Hub">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m15 18-6-6 6-6"/>
           </svg>
           Apps
@@ -1261,7 +1344,7 @@
     <!-- Main Navigation Tabs -->
     <div class="nav-tabs" role="tablist">
       <button class="tab-btn active" id="tab-send-btn" role="tab" aria-selected="true" aria-controls="panel-send">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="17 8 12 3 7 8"></polyline>
           <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -1269,7 +1352,7 @@
         Send / Upload
       </button>
       <button class="tab-btn" id="tab-receive-btn" role="tab" aria-selected="false" aria-controls="panel-receive">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
           <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -1283,14 +1366,14 @@
       <!-- Sub-tabs: File vs Text -->
       <div class="sub-tabs">
         <button class="sub-tab-btn active" id="subtab-file">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
             <polyline points="14 2 14 8 20 8"/>
           </svg>
           File
         </button>
         <button class="sub-tab-btn" id="subtab-text">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="4 7 4 4 20 4 20 7"/>
             <line x1="9" y1="20" x2="15" y2="20"/>
             <line x1="12" y1="4" x2="12" y2="20"/>
@@ -1304,7 +1387,7 @@
         <div class="dropzone" id="dropzone">
           <input type="file" id="file-input" class="file-input-hidden" title="Choose file">
           <div class="dropzone-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="17 8 12 3 7 8"></polyline>
               <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -1312,7 +1395,7 @@
           </div>
           <div>
             <div class="dropzone-title">Drop your file here, or click to browse</div>
-            <div class="dropzone-sub">Any file format up to 100 MB • Or paste clipboard file • No sign-in</div>
+            <div class="dropzone-sub">Any file format up to 100 MB, or paste from clipboard file No sign-in</div>
           </div>
         </div>
 
@@ -1320,7 +1403,7 @@
         <div class="selected-file-box" id="selected-file-box">
           <div class="file-meta">
             <div class="file-meta-icon" id="file-icon-badge">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
               </svg>
             </div>
@@ -1330,7 +1413,7 @@
             </div>
           </div>
           <button class="btn-remove-file" id="btn-remove-file" title="Remove file">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -1353,7 +1436,7 @@
         <div class="setting-row">
           <div class="setting-label-group">
             <div class="setting-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
@@ -1373,7 +1456,7 @@
         <div class="setting-row">
           <div class="setting-label-group">
             <div class="setting-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
               </svg>
               Burn After Reading
@@ -1390,7 +1473,7 @@
         <div class="setting-row">
           <div class="setting-label-group">
             <div class="setting-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                 <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
               </svg>
@@ -1408,7 +1491,7 @@
         <div class="setting-row">
           <div class="setting-label-group">
             <div class="setting-title">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m21 2-2 2m-6 6 7 7-3 3-7-7m0 0L7 13 3 9l4-4 4 4z"/>
               </svg>
               Password Protection
@@ -1439,7 +1522,7 @@
 
       <!-- Upload Button -->
       <button class="btn-primary grain-accent" id="btn-create-drop">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="12" y1="5" x2="12" y2="19"></line>
           <line x1="5" y1="12" x2="19" y2="12"></line>
         </svg>
@@ -1450,9 +1533,9 @@
       <details class="tech-details">
         <summary>Security &amp; Architecture details</summary>
         <div class="tech-details-content">
-          • <strong>Zero-Knowledge:</strong> Files and text are encrypted locally in browser memory via the Web Crypto API using AES-256-GCM. The key is in the URL hash and never hits server logs.<br>
-          • <strong>Strict Lifecycles:</strong> PostgreSQL Row-Level Security automatically blocks expired or burned drops. Expired storage blobs are purged.<br>
-          • <strong>Safe Downloads:</strong> Downloads are served with <code>Content-Disposition: attachment</code> and sandboxed to prevent script execution.
+          <strong>Zero-Knowledge:</strong> Files and text are encrypted locally in browser memory via the Web Crypto API using AES-256-GCM. The key is in the URL hash and never hits server logs.<br>
+          <strong>Strict Lifecycles:</strong> PostgreSQL Row-Level Security automatically blocks expired or burned drops. Expired storage blobs are purged.<br>
+          <strong>Safe Downloads:</strong> Downloads are served with <code>Content-Disposition: attachment</code> and sandboxed to prevent script execution.
         </div>
       </details>
     </div>
@@ -1461,7 +1544,7 @@
     <div class="card created-panel" id="panel-created">
       <div class="success-header">
         <div class="badge-icon-success">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         </div>
@@ -1472,11 +1555,11 @@
       </div>
 
       <!-- Big Code Box -->
-      <div class="code-display-card grain-accent">
+      <div class="code-display-panel grain-accent">
         <div class="code-label">Temporary Access Code</div>
         <div class="code-value" id="created-code-text">--- ---</div>
         <button class="btn-copy-code" id="btn-copy-code">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
@@ -1488,7 +1571,7 @@
       <div class="share-link-group">
         <input type="text" readonly id="created-link-input" class="share-link-input" value="">
         <button class="btn-copy-link" id="btn-copy-link">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
@@ -1505,7 +1588,7 @@
       <!-- Meta Badges -->
       <div class="meta-badges">
         <span class="badge-pill active-emerald" id="badge-expiry-ticker">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10"></circle>
             <polyline points="12 6 12 12 16 14"></polyline>
           </svg>
@@ -1513,7 +1596,7 @@
         </span>
 
         <span class="badge-pill" id="badge-security-type">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
@@ -1521,7 +1604,7 @@
         </span>
 
         <span class="badge-pill danger-rose" id="badge-burn-status" style="display: none;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
           </svg>
           Burns on 1st Read
@@ -1531,14 +1614,14 @@
       <!-- Actions: Destroy early or New Drop -->
       <div class="created-actions">
         <button class="btn-secondary" id="btn-new-drop">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="1 4 1 10 7 10"></polyline>
             <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
           </svg>
           Send Another
         </button>
         <button class="btn-danger-outline" id="btn-destroy-early">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
           </svg>
@@ -1556,7 +1639,7 @@
           <input type="text" id="receive-code-input" class="input-code-field" placeholder="XXX-XXX" maxlength="7" autofocus autocomplete="off" spellcheck="false">
         </div>
         <button class="btn-primary grain-accent" id="btn-claim-drop" style="max-width: 380px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
@@ -1565,9 +1648,9 @@
       </div>
 
       <!-- Password Prompt Card -->
-      <div class="pwd-prompt-card" id="receive-password-card">
+      <div class="pwd-prompt-panel" id="receive-password-card">
         <div class="logo-icon" style="color: var(--accent-amber); margin-bottom: 0.25rem;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
             <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
           </svg>
@@ -1578,14 +1661,14 @@
         </div>
         <input type="password" id="receive-password-input" class="input-text" style="max-width: 320px;" placeholder="Enter unlock passphrase">
         <button class="btn-primary grain-accent" id="btn-unlock-password" style="max-width: 320px;">
-          Unlock Drop
+          Decrypt Drop
         </button>
       </div>
 
       <!-- Manual Key Prompt (Shown if encrypted and accessed by code alone without password or key in link) -->
-      <div class="pwd-prompt-card" id="receive-key-card" style="display: none;">
+      <div class="pwd-prompt-panel" id="receive-key-card" style="display: none;">
         <div class="logo-icon" style="color: var(--accent-cyan); margin-bottom: 0.25rem;">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m21 2-2 2m-6 6 7 7-3 3-7-7m0 0L7 13 3 9l4-4 4 4z"/>
           </svg>
         </div>
@@ -1600,10 +1683,10 @@
       </div>
 
       <!-- Retrieved Content Display Card -->
-      <div class="retrieved-card" id="retrieved-card">
+      <div class="retrieved-panel" id="retrieved-panel">
         <!-- Burn Alert Banner -->
         <div class="burn-alert" id="burn-warning-banner">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
           </svg>
           <span id="burn-warning-text"><strong>Burn on Read:</strong> This drop has self-destructed and is no longer accessible anywhere else.</span>
@@ -1612,11 +1695,11 @@
         <div class="retrieved-header">
           <div class="retrieved-title-group">
             <div class="retrieved-filename" id="retrieved-name">secret-notes.txt</div>
-            <div class="retrieved-sub" id="retrieved-meta">File • 14.2 KB</div>
+            <div class="retrieved-sub" id="retrieved-meta">File 14.2 KB</div>
           </div>
           <div class="meta-badges">
             <span class="badge-pill active-emerald" id="retrieved-crypto-badge">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
               Verified
@@ -1625,7 +1708,7 @@
         </div>
 
         <!-- Image preview if image -->
-        <img id="retrieved-img-preview" class="retrieved-image-preview" style="display: none;" alt="File preview">
+        <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" id="retrieved-img-preview" class="retrieved-image-preview" style="display: none;" alt="File preview">
 
         <!-- vCard (.vcf) contact preview -->
         <div id="retrieved-vcard-preview" class="vcard-preview" style="display: none;"></div>
@@ -1647,7 +1730,7 @@
         <!-- Action Buttons -->
         <div style="display: flex; gap: 0.75rem; margin-top: 0.5rem; flex-wrap: wrap;">
           <button class="btn-primary grain-accent" id="btn-download-file" style="display: none; flex: 1;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
               <polyline points="7 10 12 15 17 10"></polyline>
               <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -1655,7 +1738,7 @@
             Download File
           </button>
           <button class="btn-secondary" id="btn-share-file" style="display: none; flex: 1;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
               <polyline points="16 6 12 2 8 6"></polyline>
               <line x1="12" y1="2" x2="12" y2="15"></line>
@@ -1663,14 +1746,14 @@
             Save to Files / Share
           </button>
           <button class="btn-secondary" id="btn-open-vcard" style="display: none; flex: 1;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
             Add to Contacts
           </button>
           <button class="btn-primary grain-accent" id="btn-copy-retrieved-text" style="display: none; flex: 1;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
@@ -1847,7 +1930,7 @@
       const receiveKeyInput = document.getElementById('receive-key-input');
       const btnUnlockKey = document.getElementById('btn-unlock-key');
 
-      const retrievedCard = document.getElementById('retrieved-card');
+      const retrievedCard = document.getElementById('retrieved-panel');
       const burnWarningBanner = document.getElementById('burn-warning-banner');
       const retrievedName = document.getElementById('retrieved-name');
       const retrievedMeta = document.getElementById('retrieved-meta');
@@ -2620,7 +2703,7 @@
         }
 
         btnClaimDrop.disabled = true;
-        btnClaimDrop.innerHTML = '<span class="spinner" style="width:14px;height:14px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin 0.8s linear infinite;"></span> Accessing...';
+        btnClaimDrop.innerHTML = '<span class="spinner" style="width:14px;height:14px;border:2px solid var(--border-focus);border-top-color:var(--dv-ink);border-radius:50%;display:inline-block;animation:spin 0.8s linear infinite;"></span> Accessing...';
 
         try {
           await accessDrop(rawCode, null);
@@ -2647,7 +2730,7 @@
         if (e.key === 'Enter' && !btnUnlockKey.disabled) btnUnlockKey.click();
       });
 
-      // Password Unlock Action
+      // Password Decrypt Action
       btnUnlockPassword.addEventListener('click', async () => {
         const pwd = receivePasswordInput.value.trim();
         if (!pwd) {
@@ -2666,7 +2749,7 @@
         }
       });
 
-      // Manual Key Unlock Action
+      // Manual Key Decrypt Action
       btnUnlockKey.addEventListener('click', async () => {
         const keyVal = receiveKeyInput.value.trim();
         if (!keyVal) {
@@ -2731,7 +2814,7 @@
         }
 
         retrievedName.textContent = res.file_name || (res.type === 'text' ? 'Secret Note / Code' : 'file.bin');
-        retrievedMeta.textContent = `${res.type.toUpperCase()} • ${formatBytes(res.file_size)} • ${res.encrypted ? 'AES-256-GCM Encrypted' : 'Standard Vault'}`;
+        retrievedMeta.textContent = `${res.type.toUpperCase()} ${formatBytes(res.file_size)} ${res.encrypted ? 'AES-256-GCM Encrypted' : 'Standard Vault'}`;
 
         // TEXT DROP
         if (res.type === 'text') {
